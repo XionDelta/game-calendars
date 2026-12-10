@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gacha Event Timeline — December 2026</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #171a23;
+    --surface-hover: #1f2430;
+    --border: #2a3040;
+    --text: #eef1f8;
+    --muted: #939db4;
+    --today: #ff4d6d;
+    --nte: #38bdf8;
+    --nte-bg: rgba(56, 189, 248, 0.14);
+    --zzz: #fbbf24;
+    --zzz-bg: rgba(251, 191, 36, 0.14);
+    --r1999: #f87171;
+    --r1999-bg: rgba(248, 113, 113, 0.14);
+    --morimens: #c084fc;
+    --morimens-bg: rgba(192, 132, 252, 0.14);
+    --urgent: #fb7185;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 24px;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .title-block h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .title-block p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 4px;
+  }
+
+  .today-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 77, 109, 0.14);
+    border: 1px solid rgba(255, 77, 109, 0.4);
+    color: #ff859b;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .today-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--today);
+    box-shadow: 0 0 8px var(--today);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn {
+    background: #202532;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover {
+    background: #293040;
+  }
+
+  .btn.active {
+    border-color: #64748b;
+    background: #2c3446;
+  }
+
+  .btn[data-game="nte"].active { border-color: var(--nte); background: var(--nte-bg); color: var(--nte); }
+  .btn[data-game="zzz"].active { border-color: var(--zzz); background: var(--zzz-bg); color: var(--zzz); }
+  .btn[data-game="r1999"].active { border-color: var(--r1999); background: var(--r1999-bg); color: var(--r1999); }
+  .btn[data-game="morimens"].active { border-color: var(--morimens); background: var(--morimens-bg); color: var(--morimens); }
+
+  .search-sort {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  input[type="text"], select {
+    background: #12151d;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    outline: none;
+  }
+
+  input[type="text"]:focus, select:focus {
+    border-color: #60a5fa;
+  }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .stat-card .label {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .stat-card .val {
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .game-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .game-header {
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .game-header:hover {
+    background: var(--surface-hover);
+  }
+
+  .game-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .game-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .badge-nte { background: var(--nte-bg); color: var(--nte); border: 1px solid rgba(56,189,248,0.35); }
+  .badge-zzz { background: var(--zzz-bg); color: var(--zzz); border: 1px solid rgba(251,191,36,0.35); }
+  .badge-r1999 { background: var(--r1999-bg); color: var(--r1999); border: 1px solid rgba(248,113,113,0.35); }
+  .badge-morimens { background: var(--morimens-bg); color: var(--morimens); border: 1px solid rgba(192,132,252,0.35); }
+
+  .game-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .game-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .timeline-wrapper {
+    overflow-x: auto;
+  }
+
+  .timeline-table {
+    width: 100%;
+    min-width: 980px;
+    border-collapse: collapse;
+  }
+
+  .timeline-table th {
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding: 10px 16px;
+    background: #13161f;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(42, 48, 64, 0.6);
+    vertical-align: middle;
+    font-size: 0.88rem;
+  }
+
+  .timeline-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .timeline-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .col-event { width: 28%; }
+  .col-dates { width: 17%; color: var(--muted); font-size: 0.82rem; }
+  .col-status { width: 12%; }
+  .col-track { width: 43%; }
+
+  .event-title {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .event-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .tag-urgent {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(251, 113, 133, 0.15);
+    color: #fda4af;
+    border: 1px solid rgba(251, 113, 133, 0.35);
+  }
+
+  .tag-active {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(52, 211, 153, 0.12);
+    color: #6ee7b7;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+  }
+
+  .tag-ongoing {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(148, 163, 184, 0.14);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+  }
+
+  .track-container {
+    position: relative;
+    height: 24px;
+    background: #10131a;
+    border-radius: 6px;
+    border: 1px solid #232836;
+    overflow: hidden;
+  }
+
+  .track-bar {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    border-radius: 4px;
+    min-width: 6px;
+    transition: opacity 0.15s ease;
+  }
+
+  .bar-nte { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+  .bar-zzz { background: linear-gradient(90deg, #d97706, #fbbf24); }
+  .bar-r1999 { background: linear-gradient(90deg, #dc2626, #f87171); }
+  .bar-morimens { background: linear-gradient(90deg, #9333ea, #c084fc); }
+
+  .today-marker {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--today);
+    z-index: 3;
+    box-shadow: 0 0 6px var(--today);
+  }
+
+  .axis-header {
+    position: relative;
+    height: 20px;
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .axis-tick {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .axis-today {
+    position: absolute;
+    transform: translateX(-50%);
+    color: #ff859b;
+    font-weight: 700;
+  }
+
+  .collapsed .timeline-wrapper {
+    display: none;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--muted);
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    body { padding: 14px; }
+    .title-block h1 { font-size: 1.35rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1>Active Gacha Event Calendar &amp; Overlap Tracker</h1>
+      <p>Grouped by game across Neverness to Everness, Zenless Zone Zero, Reverse: 1999, and Morimens</p>
+    </div>
+    <div class="today-pill">
+      <span class="today-dot"></span>
+      Current Reference Date: Dec 10, 2026
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="filter-group" id="gameFilters">
+      <button class="btn active" data-game="all">All Games (34)</button>
+      <button class="btn active" data-game="nte">NTE (13)</button>
+      <button class="btn active" data-game="zzz">ZZZ (8)</button>
+      <button class="btn active" data-game="r1999">Reverse: 1999 (5)</button>
+      <button class="btn active" data-game="morimens">Morimens (8)</button>
+    </div>
+    <div class="search-sort">
+      <input type="text" id="searchInput" placeholder="Search events or rewards...">
+      <select id="sortSelect">
+        <option value="end-asc">Sort: Ending Soonest</option>
+        <option value="start-desc">Sort: Started Most Recently</option>
+        <option value="name-asc">Sort: Alphabetical (A–Z)</option>
+      </select>
+      <button class="btn" id="toggleAllBtn">Collapse All</button>
+    </div>
+  </div>
+
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-card">
+      <div>
+        <div class="label">Visible Active Events</div>
+        <div class="val" id="statTotal">34</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div>
+        <div class="label">Ending Within 7 Days</div>
+        <div class="val" id="statUrgent" style="color: #fda4af;">7</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div>
+        <div class="label">Timeline Window</div>
+        <div class="val" style="font-size: 1.05rem;">Nov 5, 2026 – Jan 20, 2027</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div>
+        <div class="label">Games Tracked</div>
+        <div class="val">4</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sectionsContainer"></div>
+  <div class="empty-state" id="emptyState">No active events match your current filter or search query.</div>
+</div>
+
+<script>
+const TODAY = new Date("2026-12-10T12:00:00Z");
+const WINDOW_START = new Date("2026-11-05T00:00:00Z");
+const WINDOW_END = new Date("2027-01-20T00:00:00Z");
+
+const GAMES = [
+  {
+    id: "nte",
+    code: "NTE",
+    name: "Neverness to Everness",
+    version: "Version 1.5",
+    badgeClass: "badge-nte",
+    barClass: "bar-nte"
+  },
+  {
+    id: "zzz",
+    code: "ZZZ",
+    name: "Zenless Zone Zero",
+    version: "Version 3.4",
+    badgeClass: "badge-zzz",
+    barClass: "bar-zzz"
+  },
+  {
+    id: "r1999",
+    code: "R1999",
+    name: "Reverse: 1999",
+    version: "Version 3.9",
+    badgeClass: "badge-r1999",
+    barClass: "bar-r1999"
+  },
+  {
+    id: "morimens",
+    code: "MORI",
+    name: "Morimens",
+    version: "3rd Anniversary / V2.7",
+    badgeClass: "badge-morimens",
+    barClass: "bar-morimens"
+  }
+];
+
+const EVENTS = [
+  // NTE
+  { game: "nte", title: "Encryption Special (Exe) & Pursuit Special (Chaos Rerun)", note: "Limited character rate-up banners", start: "2026-12-02", end: "2026-12-23" },
+  { game: "nte", title: "Magic Lucky Flip", note: "Halloween-themed flip card event", start: "2026-12-10", end: "2026-12-23" },
+  { game: "nte", title: "Fons Rush", note: "Resource drop boost event", start: "2026-12-07", end: "2026-12-14" },
+  { game: "nte", title: "Market Opening Rehearsal", note: "Limited-time management activity", start: "2026-12-02", end: "2026-12-23" },
+  { game: "nte", title: "Fogshroud Perks & Readout Perks", note: "Bonus exploration & challenge rewards", start: "2026-12-02", end: "2026-12-23" },
+  { game: "nte", title: "Tycoon's Deck", note: "Strategy card and city management mini-game", start: "2026-12-02", end: "2026-12-23" },
+  { game: "nte", title: "Fishing Frenzy", note: "Angling mini-game & collection rewards", start: "2026-11-23", end: "2026-12-23" },
+  { game: "nte", title: "Full Tank Ahead", note: "4-player TerraX Iron Ogre tank battle mode", start: "2026-11-19", end: "2026-12-23" },
+  { game: "nte", title: "Circle Gift", note: "Version 1.5 cumulative login rewards", start: "2026-11-11", end: "2026-12-23" },
+  { game: "nte", title: "Hunter's Crucible: Breakthrough", note: "Combat trial challenge stages", start: "2026-11-11", end: "2026-12-23" },
+  { game: "nte", title: "Fortune's Bounty", note: "Pull milestone Fortune Coin exchange", start: "2026-11-11", end: "2026-12-23" },
+  { game: "nte", title: "City Logistics", note: "Town delivery commissions for Annulith", start: "2026-11-11", end: "2026-12-23" },
+  { game: "nte", title: "Open Roads Ahead", note: "Mystery Box collection event", start: "2026-11-11", end: "2026-12-23" },
+
+  // ZZZ
+  { game: "zzz", title: "ZZZ × Honkai: Star Rail Collaboration", note: "Free S-Rank Robin claim + Sunbringer & Robin banners", start: "2026-12-02", end: "2027-01-12" },
+  { game: "zzz", title: "Speak Your Mind Tea Party!", note: "Cuppa Moment commission event", start: "2026-12-09", end: "2027-01-04" },
+  { game: "zzz", title: "Lost in a Theatrical Dream", note: "Flagship V3.4 event (Free A-Rank Bangboo Pom-Pom)", start: "2026-12-02", end: "2027-01-12" },
+  { game: "zzz", title: "The Final Battle Before Dawn", note: "Version check-in awarding Polychrome ×480", start: "2026-12-02", end: "2027-01-12" },
+  { game: "zzz", title: "Version 3.4 Check-In Event", note: "10 Encrypted Master Tapes, 10 Boopons & 1,840 Polychrome", start: "2026-12-02", end: "2027-01-12" },
+  { game: "zzz", title: "Enigma of the Labyrinth: Auction Tycoon", note: "4-player multiplayer bidding mode", start: "2026-12-02", end: "2027-01-13" },
+  { game: "zzz", title: "Return to Ridu: Dreams Reborn", note: "Friend-invite & lucky draw web/in-game event", start: "2026-12-02", end: "2027-01-13" },
+  { game: "zzz", title: "Shiyu Defense: Critical Node", note: "Current endgame rotation reset", start: "2026-12-01", end: "2026-12-11" },
+
+  // R1999
+  { game: "r1999", title: "A Glimpse of the Legend", note: "Pre-V4.0 warm-up event (400 Clear Drops + Picrasma Candy)", start: "2026-12-10", end: "2026-12-17" },
+  { game: "r1999", title: "Rekindled! Games of the Summer-Gold Sea", note: "Main Version 3.9 story campaign & event shop", start: "2026-11-05", end: "2026-12-14" },
+  { game: "r1999", title: "Rekindled! Games of the Summer-Gold Sea II", note: "Second-half 14 Free Summons sign-in event", start: "2026-11-26", end: "2026-12-17" },
+  { game: "r1999", title: "Of All Ripples, the Quietest", note: "Narcissus character story & puzzle stages", start: "2026-11-26", end: "2026-12-17" },
+  { game: "r1999", title: "Musae's Arcade", note: "Version 3.9 side challenge mode", start: "2026-11-07", end: "2026-12-17" },
+
+  // Morimens
+  { game: "morimens", title: "The Sleepless Oath", note: "3rd Anniversary milestone event (up to 300 Ethereal Cores)", start: "2026-11-30", end: "2027-03-15" },
+  { game: "morimens", title: "End of the Astral Sea (Bygone & Doomsday Front)", note: "Anniversary co-op raid (4th Boss opens Dec 11)", start: "2026-11-30", end: "2027-01-04" },
+  { game: "morimens", title: "Beyond the Starry Nights", note: "Daily login for up to 16 copies of SSR Wheel 'A Shore Unreached'", start: "2026-11-30", end: "2027-01-04" },
+  { game: "morimens", title: "Gifts from Mythag (Academy Events: Term 41)", note: "28-day login track (Luminous Core ×10 + milestone rewards)", start: "2026-11-30", end: "2027-01-04" },
+  { game: "morimens", title: "Wheel of Destiny Archives", note: "Lucky Winner, Blossom Court & L'Heure du Thé reruns", start: "2026-11-30", end: "2027-01-04" },
+  { game: "morimens", title: "To the Other Shore & Dark Side of the Canvas", note: "Tulu: Godking & Pickman character story events", start: "2026-11-30", end: "2027-01-04" },
+  { game: "morimens", title: "Ex Stellis & Homecoming Stars", note: "Anniversary celebration & returnee bonus campaign", start: "2026-11-30", end: "2027-01-04" },
+  { game: "morimens", title: "Conjugated Fates & Panlong Soliloquies", note: "Ongoing long-term events (no scheduled end date)", start: "2026-11-30", end: null }
+];
+
+let activeGames = new Set(["nte", "zzz", "r1999", "morimens"]);
+let collapsedGames = new Set();
+
+function parseDate(str) {
+  return str ? new Date(str + "T12:00:00Z") : null;
+}
+
+function formatDate(str) {
+  if (!str) return "Ongoing";
+  const d = parseDate(str);
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+}
+
+function getDaysRemaining(endStr) {
+  if (!endStr) return Infinity;
+  const end = parseDate(endStr);
+  return Math.ceil((end - TODAY) / (1000 * 60 * 60 * 24));
+}
+
+function getPercentPosition(dateObj) {
+  const total = WINDOW_END - WINDOW_START;
+  const offset = dateObj - WINDOW_START;
+  return Math.max(0, Math.min(100, (offset / total) * 100));
+}
+
+function render() {
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const sortMode = document.getElementById("sortSelect").value;
+  const container = document.getElementById("sectionsContainer");
+  container.innerHTML = "";
+
+  const todayPct = getPercentPosition(TODAY);
+  const nov15Pct = getPercentPosition(new Date("2026-11-15T00:00:00Z"));
+  const dec1Pct = getPercentPosition(new Date("2026-12-01T00:00:00Z"));
+  const dec23Pct = getPercentPosition(new Date("2026-12-23T00:00:00Z"));
+  const jan4Pct = getPercentPosition(new Date("2027-01-04T00:00:00Z"));
+
+  let totalVisible = 0;
+  let totalUrgent = 0;
+
+  GAMES.forEach(game => {
+    if (!activeGames.has(game.id)) return;
+
+    let items = EVENTS.filter(ev => {
+      if (ev.game !== game.id) return false;
+      if (!query) return true;
+      return ev.title.toLowerCase().includes(query) || ev.note.toLowerCase().includes(query);
+    });
+
+    if (items.length === 0) return;
+
+    items.sort((a, b) => {
+      if (sortMode === "end-asc") {
+        const da = getDaysRemaining(a.end);
+        const db = getDaysRemaining(b.end);
+        if (da !== db) return da - db;
+        return a.title.localeCompare(b.title);
+      }
+      if (sortMode === "start-desc") {
+        return parseDate(b.start) - parseDate(a.start);
+      }
+      return a.title.localeCompare(b.title);
+    });
+
+    totalVisible += items.length;
+    items.forEach(ev => {
+      const rem = getDaysRemaining(ev.end);
+      if (rem <= 7) totalUrgent++;
+    });
+
+    const section = document.createElement("section");
+    section.className = "game-section" + (collapsedGames.has(game.id) ? " collapsed" : "");
+
+    const header = document.createElement("div");
+    header.className = "game-header";
+    header.innerHTML = `
+      <div class="game-title-wrap">
+        <span class="game-badge ${game.badgeClass}">${game.code}</span>
+        <span class="game-name">${game.name}</span>
+        <span style="color: var(--muted); font-size: 0.85rem;">— ${game.version}</span>
+      </div>
+      <div class="game-meta">
+        <span><strong>${items.length}</strong> active event${items.length > 1 ? "s" : ""}</span>
+        <span>${collapsedGames.has(game.id) ? "▼ Show" : "▲ Hide"}</span>
+      </div>
+    `;
+    header.addEventListener("click", () => {
+      if (collapsedGames.has(game.id)) {
+        collapsedGames.delete(game.id);
+      } else {
+        collapsedGames.add(game.id);
+      }
+      render();
+    });
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "timeline-wrapper";
+
+    let rowsHtml = "";
+    items.forEach(ev => {
+      const rem = getDaysRemaining(ev.end);
+      let statusBadge = "";
+      if (rem === Infinity) {
+        statusBadge = `<span class="tag-ongoing">Ongoing</span>`;
+      } else if (rem <= 7) {
+        statusBadge = `<span class="tag-urgent">${rem <= 1 ? "Ends Tomorrow" : rem + "d left"}</span>`;
+      } else {
+        statusBadge = `<span class="tag-active">${rem}d left</span>`;
+      }
+
+      const startPct = getPercentPosition(parseDate(ev.start));
+      const endPct = ev.end ? getPercentPosition(parseDate(ev.end)) : 100;
+      const widthPct = Math.max(1.2, endPct - startPct);
+
+      rowsHtml += `
+        <tr>
+          <td class="col-event">
+            <div class="event-title">${ev.title}</div>
+            <div class="event-note">${ev.note}</div>
+          </td>
+          <td class="col-dates">${formatDate(ev.start)} – ${formatDate(ev.end)}</td>
+          <td class="col-status">${statusBadge}</td>
+          <td class="col-track">
+            <div class="track-container" title="${ev.title}: ${formatDate(ev.start)} – ${formatDate(ev.end)}">
+              <div class="today-marker" style="left: ${todayPct}%;"></div>
+              <div class="track-bar ${game.barClass}" style="left: ${startPct}%; width: ${widthPct}%;"></div>
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+
+    wrapper.innerHTML = `
+      <table class="timeline-table">
+        <thead>
+          <tr>
+            <th class="col-event">Event Name &amp; Details</th>
+            <th class="col-dates">Schedule</th>
+            <th class="col-status">Remaining</th>
+            <th class="col-track">
+              <div class="axis-header">
+                <span class="axis-tick" style="left: ${nov15Pct}%;">Nov 15</span>
+                <span class="axis-tick" style="left: ${dec1Pct}%;">Dec 1</span>
+                <span class="axis-today" style="left: ${todayPct}%;">Dec 10</span>
+                <span class="axis-tick" style="left: ${dec23Pct}%;">Dec 23</span>
+                <span class="axis-tick" style="left: ${jan4Pct}%;">Jan 4</span>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+        </tbody>
+      </table>
+    `;
+
+    section.appendChild(header);
+    section.appendChild(wrapper);
+    container.appendChild(section);
+  });
+
+  document.getElementById("statTotal").textContent = totalVisible;
+  document.getElementById("statUrgent").textContent = totalUrgent;
+  document.getElementById("emptyState").style.display = totalVisible === 0 ? "block" : "none";
+}
+
+document.querySelectorAll("#gameFilters .btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const g = btn.getAttribute("data-game");
+    if (g === "all") {
+      if (activeGames.size === 4) {
+        activeGames.clear();
+      } else {
+        activeGames = new Set(["nte", "zzz", "r1999", "morimens"]);
+      }
+    } else {
+      if (activeGames.has(g)) {
+        activeGames.delete(g);
+      } else {
+        activeGames.add(g);
+      }
+    }
+
+    document.querySelectorAll("#gameFilters .btn").forEach(b => {
+      const bg = b.getAttribute("data-game");
+      if (bg === "all") {
+        b.classList.toggle("active", activeGames.size === 4);
+      } else {
+        b.classList.toggle("active", activeGames.has(bg));
+      }
+    });
+
+    render();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", render);
+document.getElementById("sortSelect").addEventListener("change", render);
+
+document.getElementById("toggleAllBtn").addEventListener("click", () => {
+  const btn = document.getElementById("toggleAllBtn");
+  if (collapsedGames.size === 4) {
+    collapsedGames.clear();
+    btn.textContent = "Collapse All";
+  } else {
+    collapsedGames = new Set(["nte", "zzz", "r1999", "morimens"]);
+    btn.textContent = "Expand All";
+  }
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

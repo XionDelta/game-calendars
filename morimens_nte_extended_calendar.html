@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morimens & Neverness to Everness — Extended Event & Banner Calendar</title>
+<style>
+  :root {
+    --bg: #0c0e14;
+    --surface: #151822;
+    --surface-hover: #1d2130;
+    --border: #272d3f;
+    --text: #eef1f8;
+    --muted: #939db4;
+    --today: #ff4d6d;
+
+    --morimens: #c084fc;
+    --morimens-bg: rgba(192, 132, 252, 0.14);
+    --nte: #38bdf8;
+    --nte-bg: rgba(56, 189, 248, 0.14);
+    --zzz: #fbbf24;
+    --zzz-bg: rgba(251, 191, 36, 0.14);
+    --r1999: #f87171;
+    --r1999-bg: rgba(248, 113, 113, 0.14);
+
+    --aequor: #38bdf8;
+    --caro: #fb7185;
+    --chaos: #fbbf24;
+    --ultra: #c084fc;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 24px;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 1480px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .title-block h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; }
+  .title-block p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+
+  .today-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 77, 109, 0.14);
+    border: 1px solid rgba(255, 77, 109, 0.4);
+    color: #ff859b;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .today-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--today);
+    box-shadow: 0 0 8px var(--today);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+
+  .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .btn {
+    background: #1d2230;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn:hover { background: #272e40; }
+  .btn.active { background: #2b3347; border-color: #64748b; }
+  .btn[data-game="morimens"].active { border-color: var(--morimens); background: var(--morimens-bg); color: var(--morimens); }
+  .btn[data-game="nte"].active { border-color: var(--nte); background: var(--nte-bg); color: var(--nte); }
+  .btn[data-game="zzz"].active { border-color: var(--zzz); background: var(--zzz-bg); color: var(--zzz); }
+  .btn[data-game="r1999"].active { border-color: var(--r1999); background: var(--r1999-bg); color: var(--r1999); }
+
+  .search-sort { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  input[type="text"], select {
+    background: #10131c;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    outline: none;
+  }
+
+  input[type="text"]:focus, select:focus { border-color: #60a5fa; }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+  }
+
+  .stat-card .label { font-size: 0.8rem; color: var(--muted); }
+  .stat-card .val { font-size: 1.3rem; font-weight: 700; margin-top: 2px; }
+
+  .game-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 26px;
+    overflow: hidden;
+  }
+
+  .game-header {
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .game-header:hover { background: var(--surface-hover); }
+
+  .game-title-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+  .game-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .badge-morimens { background: var(--morimens-bg); color: var(--morimens); border: 1px solid rgba(192,132,252,0.35); }
+  .badge-nte { background: var(--nte-bg); color: var(--nte); border: 1px solid rgba(56,189,248,0.35); }
+  .badge-zzz { background: var(--zzz-bg); color: var(--zzz); border: 1px solid rgba(251,191,36,0.35); }
+  .badge-r1999 { background: var(--r1999-bg); color: var(--r1999); border: 1px solid rgba(248,113,113,0.35); }
+
+  .game-name { font-size: 1.15rem; font-weight: 700; }
+  .game-meta { display: flex; align-items: center; gap: 14px; font-size: 0.84rem; color: var(--muted); }
+
+  /* Morimens Daily Strip inside Morimens section */
+  .daily-strip-box {
+    padding: 16px 20px;
+    background: #11141d;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .daily-strip-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .daily-strip-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--morimens);
+  }
+
+  .daily-strip-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .daily-scroll {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(175px, 1fr);
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .daily-card {
+    background: #171b26;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .daily-card.is-past { opacity: 0.52; }
+  .daily-card.is-today {
+    border: 2px solid var(--today);
+    background: linear-gradient(180deg, rgba(255, 77, 109, 0.14) 0%, #171b26 100%);
+  }
+
+  .dc-date { font-size: 0.74rem; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; }
+  .dc-char { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+  .dc-wheel { font-size: 0.74rem; color: var(--muted); }
+  .dc-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 0.7rem; }
+
+  .realm-dot { font-weight: 700; text-transform: uppercase; }
+  .r-Aequor { color: var(--aequor); }
+  .r-Caro { color: var(--caro); }
+  .r-Chaos { color: var(--chaos); }
+  .r-Ultra { color: var(--ultra); }
+
+  /* Timeline Table */
+  .timeline-wrapper { overflow-x: auto; }
+
+  .timeline-table {
+    width: 100%;
+    min-width: 1020px;
+    border-collapse: collapse;
+  }
+
+  .timeline-table th {
+    text-align: left;
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding: 10px 16px;
+    background: #12151e;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid rgba(39, 45, 63, 0.6);
+    vertical-align: middle;
+    font-size: 0.87rem;
+  }
+
+  .timeline-table tr:last-child td { border-bottom: none; }
+  .timeline-table tr.row-past { opacity: 0.58; }
+  .timeline-table tr:hover td { background: rgba(255, 255, 255, 0.02); opacity: 1; }
+
+  .col-ev { width: 30%; }
+  .col-dt { width: 17%; color: var(--muted); font-size: 0.81rem; }
+  .col-st { width: 12%; }
+  .col-tr { width: 41%; }
+
+  .ev-title { font-weight: 600; }
+  .ev-note { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 600;
+  }
+
+  .tag-past { background: rgba(100, 116, 139, 0.16); color: #94a3b8; border: 1px solid rgba(100, 116, 139, 0.3); }
+  .tag-urgent { background: rgba(251, 113, 133, 0.15); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
+  .tag-active { background: rgba(52, 211, 153, 0.12); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.3); }
+  .tag-upcoming { background: rgba(96, 165, 250, 0.14); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.35); }
+  .tag-ongoing { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+  .track-container {
+    position: relative;
+    height: 22px;
+    background: #0f1219;
+    border-radius: 6px;
+    border: 1px solid #222737;
+    overflow: hidden;
+  }
+
+  .track-bar {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    border-radius: 4px;
+    min-width: 5px;
+  }
+
+  .bar-morimens { background: linear-gradient(90deg, #9333ea, #c084fc); }
+  .bar-nte { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+  .bar-zzz { background: linear-gradient(90deg, #d97706, #fbbf24); }
+  .bar-r1999 { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+  .track-bar.is-banner {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  }
+
+  .today-marker {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--today);
+    z-index: 3;
+    box-shadow: 0 0 6px var(--today);
+  }
+
+  .axis-header {
+    position: relative;
+    height: 18px;
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .axis-tick { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .axis-today { position: absolute; transform: translateX(-50%); color: #ff859b; font-weight: 700; }
+
+  .collapsed .section-body { display: none; }
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--muted);
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    body { padding: 14px; }
+    .title-block h1 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1>Morimens & Neverness to Everness — Extended Event & Banner Calendar</h1>
+      <p>Covers past 3 weeks (Nov 19, 2026) through late January 2027, including Morimens' 35-day daily character rotation and NTE V1.5–V1.6 banners</p>
+    </div>
+    <div class="today-pill">
+      <span class="today-dot"></span>
+      Today: Dec 10, 2026 (Window: Nov 19, 2026 – Jan 25, 2027)
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="filter-group" id="gameFilters">
+      
+      <button class="btn active" data-game="all">Both Games</button>
+      <button class="btn active" data-game="morimens">Morimens</button>
+      <button class="btn active" data-game="nte">NTE</button>
+        
+    </div>
+    <div class="search-sort">
+      <select id="phaseFilter">
+        <option value="all">Phase: All (Past + Active + Upcoming)</option>
+        <option value="active-upcoming">Phase: Active &amp; Upcoming Only</option>
+        <option value="active">Phase: Currently Active Only</option>
+        <option value="upcoming">Phase: Upcoming Only (After Dec 10)</option>
+        <option value="past">Phase: Past / Ended Only (Nov 19 – Dec 9)</option>
+      </select>
+      <select id="kindFilter">
+        <option value="all">Type: Events &amp; Banners</option>
+        <option value="banner">Type: Banners Only</option>
+        <option value="event">Type: Events Only</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Search event, character, or pool...">
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="label">Total Items Shown</div>
+      <div class="val" id="statTotal">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Currently Active (Dec 10)</div>
+      <div class="val" id="statActive" style="color: #6ee7b7;">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Upcoming (Late Dec – Jan)</div>
+      <div class="val" id="statUpcoming" style="color: #93c5fd;">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Ended (Past 3 Weeks)</div>
+      <div class="val" id="statPast" style="color: #94a3b8;">0</div>
+    </div>
+  </div>
+
+  <div id="sectionsContainer"></div>
+  <div class="empty-state" id="emptyState">No events or banners match your current filter settings.</div>
+</div>
+
+<script>
+const TODAY = new Date("2026-12-10T12:00:00Z");
+const WIN_START = new Date("2026-11-19T00:00:00Z");
+const WIN_END = new Date("2027-01-25T23:59:59Z");
+const TODAY_ROTATION_DAY = 11;
+
+const GAME_META = {
+  morimens: { id: "morimens", code: "MORI", name: "Morimens", version: "3rd Anniversary / V2.7", badgeClass: "badge-morimens", barClass: "bar-morimens" },
+  nte: { id: "nte", code: "NTE", name: "Neverness to Everness", version: "V1.5 → V1.6", badgeClass: "badge-nte", barClass: "bar-nte" },
+  zzz: { id: "zzz", code: "ZZZ", name: "Zenless Zone Zero", version: "V3.3 → V3.4 (HSR Collab)", badgeClass: "badge-zzz", barClass: "bar-zzz" },
+  r1999: { id: "r1999", code: "R1999", name: "Reverse: 1999", version: "V3.9 → V4.0", badgeClass: "badge-r1999", barClass: "bar-r1999" }
+};
+
+const ALLOWED_GAMES = ["morimens", "nte"];
+let activeGames = new Set(ALLOWED_GAMES);
+let collapsedGames = new Set();
+
+const MORIMENS_ROTATION = [
+  {
+    "day": 1,
+    "start": "2026-11-30",
+    "end": "2026-12-01",
+    "awakener": "Tulu",
+    "wheel": "Hymn of the Sovereign",
+    "realm": "Aequor",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 2,
+    "start": "2026-12-01",
+    "end": "2026-12-02",
+    "awakener": "Daffodil",
+    "wheel": "Treasured Rarity",
+    "realm": "Ultra",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 3,
+    "start": "2026-12-02",
+    "end": "2026-12-03",
+    "awakener": "Sorel",
+    "wheel": "By Rose Alone",
+    "realm": "Caro",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 4,
+    "start": "2026-12-03",
+    "end": "2026-12-04",
+    "awakener": "Lily",
+    "wheel": "Grace Through Pain",
+    "realm": "Chaos",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 5,
+    "start": "2026-12-04",
+    "end": "2026-12-05",
+    "awakener": "Murphy",
+    "wheel": "Shrouded Birth",
+    "realm": "Aequor",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 6,
+    "start": "2026-12-05",
+    "end": "2026-12-06",
+    "awakener": "Wanda",
+    "wheel": "Queen's Edict",
+    "realm": "Ultra",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 7,
+    "start": "2026-12-06",
+    "end": "2026-12-07",
+    "awakener": "Salvador",
+    "wheel": "Tablet of Scriptures",
+    "realm": "Caro",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 8,
+    "start": "2026-12-07",
+    "end": "2026-12-08",
+    "awakener": "24",
+    "wheel": "Aberrant Devour",
+    "realm": "Chaos",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 9,
+    "start": "2026-12-08",
+    "end": "2026-12-09",
+    "awakener": "Thais",
+    "wheel": "Merciful Nurturing",
+    "realm": "Caro",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 10,
+    "start": "2026-12-09",
+    "end": "2026-12-10",
+    "awakener": "Miryam",
+    "wheel": "Power of the Pious",
+    "realm": "Aequor",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 11,
+    "start": "2026-12-10",
+    "end": "2026-12-11",
+    "awakener": "Horla",
+    "wheel": "The Last Verse",
+    "realm": "Ultra",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 12,
+    "start": "2026-12-11",
+    "end": "2026-12-12",
+    "awakener": "Ryker",
+    "wheel": "Hour of Fortune",
+    "realm": "Chaos",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 13,
+    "start": "2026-12-12",
+    "end": "2026-12-13",
+    "awakener": "Hameln",
+    "wheel": "Eternal Requiem",
+    "realm": "Chaos",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 14,
+    "start": "2026-12-13",
+    "end": "2026-12-14",
+    "awakener": "Helot: Catena",
+    "wheel": "Drowning in Crimson",
+    "realm": "Caro",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 15,
+    "start": "2026-12-14",
+    "end": "2026-12-15",
+    "awakener": "Tawil",
+    "wheel": "Wheel Unseen",
+    "realm": "Chaos",
+    "pool": "Faded Legacy"
+  },
+  {
+    "day": 16,
+    "start": "2026-12-15",
+    "end": "2026-12-16",
+    "awakener": "Doll: Inferno",
+    "wheel": "Manikin of Oblivion",
+    "realm": "Chaos",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 17,
+    "start": "2026-12-16",
+    "end": "2026-12-17",
+    "awakener": "Clementine",
+    "wheel": "Veiled Anguish",
+    "realm": "Ultra",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 18,
+    "start": "2026-12-17",
+    "end": "2026-12-18",
+    "awakener": "Corposant",
+    "wheel": "Flamebound Navigator",
+    "realm": "Aequor",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 19,
+    "start": "2026-12-18",
+    "end": "2026-12-19",
+    "awakener": "Castor",
+    "wheel": "Unbearable Freedom",
+    "realm": "Ultra",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 20,
+    "start": "2026-12-19",
+    "end": "2026-12-20",
+    "awakener": "Doresain",
+    "wheel": "Kiss of Repose",
+    "realm": "Caro",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 21,
+    "start": "2026-12-20",
+    "end": "2026-12-21",
+    "awakener": "Kathigu-Ra",
+    "wheel": "Amber-Tinted Death",
+    "realm": "Caro",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 22,
+    "start": "2026-12-21",
+    "end": "2026-12-22",
+    "awakener": "Pickman",
+    "wheel": "Paradoxical Realism",
+    "realm": "Caro",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 23,
+    "start": "2026-12-22",
+    "end": "2026-12-23",
+    "awakener": "Pollux",
+    "wheel": "Twisted Knight Ballad",
+    "realm": "Ultra",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 24,
+    "start": "2026-12-23",
+    "end": "2026-12-24",
+    "awakener": "Murphy: Fauxborn",
+    "wheel": "Uteri Somnia",
+    "realm": "Aequor",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 25,
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "awakener": "Mouchette",
+    "wheel": "Doomsday Rampage",
+    "realm": "Ultra",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 26,
+    "start": "2026-12-25",
+    "end": "2026-12-26",
+    "awakener": "Xu",
+    "wheel": "Vain Regrets",
+    "realm": "Aequor",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 27,
+    "start": "2026-12-26",
+    "end": "2026-12-27",
+    "awakener": "Vortice",
+    "wheel": "The Faraway Eden",
+    "realm": "Aequor",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 28,
+    "start": "2026-12-27",
+    "end": "2026-12-28",
+    "awakener": "Arachne",
+    "wheel": "Eternal Weave",
+    "realm": "Ultra",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 29,
+    "start": "2026-12-28",
+    "end": "2026-12-29",
+    "awakener": "Saya",
+    "wheel": "Fragrant Morphogenesis",
+    "realm": "Caro",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 30,
+    "start": "2026-12-29",
+    "end": "2026-12-30",
+    "awakener": "Pontos",
+    "wheel": "Living Cage",
+    "realm": "Aequor",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 31,
+    "start": "2026-12-30",
+    "end": "2026-12-31",
+    "awakener": "Lotan: Cetarchon",
+    "wheel": "Cetus Occasus",
+    "realm": "Chaos",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 32,
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "awakener": "Caraboo",
+    "wheel": "Honeyed Deceit",
+    "realm": "Caro",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 33,
+    "start": "2027-01-01",
+    "end": "2027-01-02",
+    "awakener": "Ogier: Oathbound",
+    "wheel": "Ever Sunward",
+    "realm": "Chaos",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 34,
+    "start": "2027-01-02",
+    "end": "2027-01-03",
+    "awakener": "Vivian",
+    "wheel": "The Seer's Riddle",
+    "realm": "Chaos",
+    "pool": "Astral Reign"
+  },
+  {
+    "day": 35,
+    "start": "2027-01-03",
+    "end": "2027-01-04",
+    "awakener": "Tulu",
+    "wheel": "Hymn of the Sovereign",
+    "realm": "Aequor",
+    "pool": "Faded Legacy (Repeat)"
+  }
+];
+const EVENTS = [
+  {
+    "game": "morimens",
+    "kind": "event",
+    "title": "Constellated Memories",
+    "note": "Cumulative Awaken milestones for Gnosis Primers",
+    "start": "2026-11-16",
+    "end": "2026-11-30"
+  },
+  {
+    "game": "morimens",
+    "kind": "event",
+    "title": "Cuckoo At Seven",
+    "note": "Objective completion event prior to 3rd Anniversary",
+    "start": "2026-11-16",
+    "end": "2026-11-30"
+  },
+  {
+    "game": "morimens",
+    "kind": "event",
+    "title": "Aquamarine Dream",
+    "note": "Limited archive mission track",
+    "start": "2026-11-16",
+    "end": "2026-11-30"
+  },
+  {
+    "game": "morimens",
+    "kind": "event",
+    "title": "Dark Side of the Canvas (Pickman)",
+    "note": "Limited character story & challenge event",
+    "start": "2026-11-02",
+    "end": "2026-12-07"
+  },
+  {
+    "game": "morimens",
+    "kind": "banner",
+    "title": "The Long Vigil & Celestial Diadem (Tulu: Godking)",
+    "note": "3rd Anniversary featured Aequor Awakener & WoD 'A Sleepless Wish'",
+    "start": "2026-11-30",
+    "end": "2027-01-04"
+  },
+  {
+    "game": "morimens",
+    "kind": "banner",
+    "title": "Stars in Full Bloom: Faded Legacy & Astral Reign (8 Pools)",
+    "note": "Guaranteed 5\u00d7 Awakening pools across Chaos, Aequor, Caro & Ultra",
+    "start": "2026-11-30",
+    "end": "2027-01-04"
+  },
+  {
+    "game": "morimens",
+    "kind": "banner",
+    "title": "When the Galaxy Shines (35-Day Daily Rotation)",
+    "note": "24-hour rotating Awakener + WoD banners (switches 09:00 UTC+8)",
+    "start": "2026-11-30",
+    "end": "2027-01-04"
+  },
+  {
+    "game": "morimens",
+    "kind": "event",
+    "title": "End of the Astral Sea (Bygone & Doomsday Front)",
+    "note": "Anniversary co-op raid (4th Boss Dec 11; Final Battles Dec 21)",
+    "start": "2026-11-30",
+    "end": "2027-01-04"
+  },
+  {
+    "game": "morimens",
+    "kind": "event",
+    "title": "Beyond the Starry Nights",
+    "note": "Daily login for up to 16 copies of SSR Wheel 'A Shore Unreached'",
+    "start": "2026-11-30",
+    "end": "2027-01-04"
+  },
+  {
+    "game": "morimens",
+    "kind": "event",
+    "title": "Gifts from Mythag (Academy Events: Term 41)",
+    "note": "28-day login track awarding Luminous Core \u00d710 & milestone rewards",
+    "start": "2026-11-30",
+    "end": "2027-01-04"
+  },
+  {
+    "game": "morimens",
+    "kind": "event",
+    "title": "Wheel of Destiny Archives (3 Returning Events)",
+    "note": "Lucky Winner, Blossom Court & L'Heure du Th\u00e9 mission archives",
+    "start": "2026-11-30",
+    "end": "2027-01-04"
+  },
+  {
+    "game": "morimens",
+    "kind": "event",
+    "title": "To the Other Shore (Tulu: Godking Story)",
+    "note": "3rd Anniversary featured Awakener story & stages",
+    "start": "2026-11-30",
+    "end": "2027-01-04"
+  },
+  {
+    "game": "morimens",
+    "kind": "event",
+    "title": "Ex Stellis & Homecoming Stars",
+    "note": "3rd Anniversary celebration & returnee bonus campaign",
+    "start": "2026-11-30",
+    "end": "2027-01-04"
+  },
+  {
+    "game": "morimens",
+    "kind": "event",
+    "title": "Turntable (Upcoming)",
+    "note": "Opens Dec 25, 2026 \u2014 rewards Ramona 4-star outfit 'Temporary Text'",
+    "start": "2026-12-25",
+    "end": "2027-01-25"
+  },
+  {
+    "game": "morimens",
+    "kind": "event",
+    "title": "The Sleepless Oath",
+    "note": "3rd Anniversary milestone campaign rewarding up to 300 Ethereal Cores",
+    "start": "2026-11-30",
+    "end": "2027-03-15"
+  },
+  {
+    "game": "morimens",
+    "kind": "event",
+    "title": "Conjugated Fates & Panlong Soliloquies",
+    "note": "Ongoing long-term events (no closing date)",
+    "start": "2026-11-01",
+    "end": null
+  },
+  {
+    "game": "nte",
+    "kind": "banner",
+    "title": "V1.5 Phase 1 Banner (New S-Class Esper)",
+    "note": "First half limited board of Version 1.5",
+    "start": "2026-11-11",
+    "end": "2026-12-02"
+  },
+  {
+    "game": "nte",
+    "kind": "event",
+    "title": "Pixel Surge (V1.5)",
+    "note": "Double rewards when spending Character Pixels in Houdini stages",
+    "start": "2026-11-16",
+    "end": "2026-11-23"
+  },
+  {
+    "game": "nte",
+    "kind": "event",
+    "title": "Gold Clash",
+    "note": "Double Fons in Pink Paws Heist",
+    "start": "2026-11-23",
+    "end": "2026-12-07"
+  },
+  {
+    "game": "nte",
+    "kind": "banner",
+    "title": "Encryption Special (Exe) & Pursuit Special (Chaos Rerun)",
+    "note": "V1.5 Phase 2 limited character & Arc banners",
+    "start": "2026-12-02",
+    "end": "2026-12-23"
+  },
+  {
+    "game": "nte",
+    "kind": "event",
+    "title": "Fons Rush",
+    "note": "Double Fons from Hethereau Hobbies City Stamina activities",
+    "start": "2026-12-07",
+    "end": "2026-12-14"
+  },
+  {
+    "game": "nte",
+    "kind": "event",
+    "title": "Magic Lucky Flip",
+    "note": "Halloween-themed pumpkin flip card event in Hethereau",
+    "start": "2026-12-10",
+    "end": "2026-12-23"
+  },
+  {
+    "game": "nte",
+    "kind": "event",
+    "title": "Market Opening Rehearsal",
+    "note": "Free combat trial for Elyms, Shinku, Edgar, Mint & Adler",
+    "start": "2026-12-02",
+    "end": "2026-12-23"
+  },
+  {
+    "game": "nte",
+    "kind": "event",
+    "title": "Fogshroud Perks & Readout Perks",
+    "note": "Pull-count cosmetic rewards (Glider & Novis ST-X 950 Livery)",
+    "start": "2026-12-02",
+    "end": "2026-12-23"
+  },
+  {
+    "game": "nte",
+    "kind": "event",
+    "title": "Tycoon's Deck",
+    "note": "Strategy card & city management mini-game",
+    "start": "2026-12-02",
+    "end": "2026-12-23"
+  },
+  {
+    "game": "nte",
+    "kind": "event",
+    "title": "Fishing Frenzy",
+    "note": "Angling mini-game for Annulith & Chaotic Dye",
+    "start": "2026-11-23",
+    "end": "2026-12-23"
+  },
+  {
+    "game": "nte",
+    "kind": "event",
+    "title": "Full Tank Ahead",
+    "note": "4-player TerraX Iron Ogre king-of-the-hill tank battle",
+    "start": "2026-11-19",
+    "end": "2026-12-23"
+  },
+  {
+    "game": "nte",
+    "kind": "event",
+    "title": "Circle Gift, City Logistics, Fortune's Bounty & Open Roads",
+    "note": "Full-patch V1.5 login, delivery, milestone & Iron Ogre Mystery Box events",
+    "start": "2026-11-11",
+    "end": "2026-12-23"
+  },
+  {
+    "game": "nte",
+    "kind": "event",
+    "title": "Hunter's Crucible: Breakthrough",
+    "note": "V1.5 combat trial challenge stages",
+    "start": "2026-11-11",
+    "end": "2026-12-23"
+  },
+  {
+    "game": "nte",
+    "kind": "banner",
+    "title": "V1.6 Phase 1: Nitsa (New) & Iroi (Rerun)",
+    "note": "Version 1.6 'Crimson Vows and Final Bows' Phase 1 + Signature Arcs",
+    "start": "2026-12-23",
+    "end": "2027-01-13"
+  },
+  {
+    "game": "nte",
+    "kind": "banner",
+    "title": "V1.6 Phase 2: Ellie (New) & Zankou (Rerun)",
+    "note": "Version 1.6 Phase 2 Incantation banners + Signature Arcs (runs to Feb 3)",
+    "start": "2027-01-13",
+    "end": "2027-02-03"
+  }
+];
+
+function parseDate(str) {
+  return str ? new Date(str + "T12:00:00Z") : null;
+}
+
+function formatDate(str) {
+  if (!str) return "Ongoing";
+  const d = parseDate(str);
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+}
+
+function getItemPhase(ev) {
+  const s = parseDate(ev.start);
+  const e = parseDate(ev.end);
+  if (e && e < TODAY) return "past";
+  if (s && s > TODAY) return "upcoming";
+  return "active";
+}
+
+function getPct(dateObj) {
+  const total = WIN_END - WIN_START;
+  return Math.max(0, Math.min(100, ((dateObj - WIN_START) / total) * 100));
+}
+
+function buildMorimensDailyStrip(query) {
+  const filtered = MORIMENS_ROTATION.filter(r => {
+    if (!query) return true;
+    return (
+      r.awakener.toLowerCase().includes(query) ||
+      r.wheel.toLowerCase().includes(query) ||
+      r.realm.toLowerCase().includes(query) ||
+      formatDate(r.start).toLowerCase().includes(query)
+    );
+  });
+
+  if (filtered.length === 0) return "";
+
+  let cardsHtml = "";
+  filtered.forEach(r => {
+    const isToday = r.day === TODAY_ROTATION_DAY;
+    const isPast = r.day < TODAY_ROTATION_DAY;
+    cardsHtml += `
+      <div class="daily-card ${isToday ? "is-today" : ""} ${isPast ? "is-past" : ""}">
+        <div>
+          <div class="dc-date">
+            <span>${formatDate(r.start)} → ${formatDate(r.end)}</span>
+            <span>${isToday ? "TODAY" : "Day " + r.day}</span>
+          </div>
+          <div class="dc-char" style="margin-top: 3px;">${r.awakener}</div>
+          <div class="dc-wheel">WoD: ${r.wheel}</div>
+        </div>
+        <div class="dc-foot">
+          <span class="realm-dot r-${r.realm}">${r.realm}</span>
+          <span style="color: var(--muted);">${r.pool}</span>
+        </div>
+      </div>
+    `;
+  });
+
+  return `
+    <div class="daily-strip-box">
+      <div class="daily-strip-head">
+        <div class="daily-strip-title">When the Galaxy Shines — Daily Character &amp; Wheel Banner Rotation (Nov 30 – Jan 4)</div>
+        <div class="daily-strip-sub">Rotates daily at 09:00 UTC+8 · Scroll horizontally to browse all 35 days</div>
+      </div>
+      <div class="daily-scroll" id="moriDailyScroll">${cardsHtml}</div>
+    </div>
+  `;
+}
+
+function render() {
+  const phaseFilter = document.getElementById("phaseFilter").value;
+  const kindFilter = document.getElementById("kindFilter").value;
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+  const container = document.getElementById("sectionsContainer");
+  container.innerHTML = "";
+
+  const todayPct = getPct(TODAY);
+  const nov19Pct = getPct(new Date("2026-11-19T00:00:00Z"));
+  const nov30Pct = getPct(new Date("2026-11-30T00:00:00Z"));
+  const dec23Pct = getPct(new Date("2026-12-23T00:00:00Z"));
+  const jan4Pct = getPct(new Date("2027-01-04T00:00:00Z"));
+  const jan20Pct = getPct(new Date("2027-01-20T00:00:00Z"));
+
+  let countTotal = 0;
+  let countActive = 0;
+  let countUpcoming = 0;
+  let countPast = 0;
+
+  ALLOWED_GAMES.forEach(gid => {
+    if (!activeGames.has(gid)) return;
+    const gMeta = GAME_META[gid];
+
+    const items = EVENTS.filter(ev => {
+      if (ev.game !== gid) return false;
+      const phase = getItemPhase(ev);
+      if (phaseFilter === "active-upcoming" && phase === "past") return false;
+      if (phaseFilter === "active" && phase !== "active") return false;
+      if (phaseFilter === "upcoming" && phase !== "upcoming") return false;
+      if (phaseFilter === "past" && phase !== "past") return false;
+      if (kindFilter !== "all" && ev.kind !== kindFilter) return false;
+      if (query) {
+        const match = ev.title.toLowerCase().includes(query) || ev.note.toLowerCase().includes(query);
+        if (!match) return false;
+      }
+      return true;
+    });
+
+    items.sort((a, b) => parseDate(a.start) - parseDate(b.start));
+
+    items.forEach(ev => {
+      countTotal++;
+      const p = getItemPhase(ev);
+      if (p === "active") countActive++;
+      else if (p === "upcoming") countUpcoming++;
+      else countPast++;
+    });
+
+    const dailyStripHtml = (gid === "morimens" && kindFilter !== "event" && phaseFilter !== "past")
+      ? buildMorimensDailyStrip(query)
+      : "";
+
+    if (items.length === 0 && !dailyStripHtml) return;
+
+    const section = document.createElement("section");
+    section.className = "game-section" + (collapsedGames.has(gid) ? " collapsed" : "");
+
+    const header = document.createElement("div");
+    header.className = "game-header";
+    header.innerHTML = `
+      <div class="game-title-wrap">
+        <span class="game-badge ${gMeta.badgeClass}">${gMeta.code}</span>
+        <span class="game-name">${gMeta.name}</span>
+        <span style="color: var(--muted); font-size: 0.85rem;">— ${gMeta.version}</span>
+      </div>
+      <div class="game-meta">
+        <span><strong>${items.length}</strong> timeline item${items.length !== 1 ? "s" : ""}</span>
+        <span>${collapsedGames.has(gid) ? "▼ Expand" : "▲ Collapse"}</span>
+      </div>
+    `;
+    header.addEventListener("click", () => {
+      if (collapsedGames.has(gid)) collapsedGames.delete(gid);
+      else collapsedGames.add(gid);
+      render();
+    });
+
+    let rowsHtml = "";
+    items.forEach(ev => {
+      const phase = getItemPhase(ev);
+      let badgeHtml = "";
+      if (phase === "past") {
+        badgeHtml = `<span class="tag tag-past">Ended</span>`;
+      } else if (phase === "upcoming") {
+        const daysToStart = Math.ceil((parseDate(ev.start) - TODAY) / (1000 * 60 * 60 * 24));
+        badgeHtml = `<span class="tag tag-upcoming">Starts in ${daysToStart}d</span>`;
+      } else if (!ev.end) {
+        badgeHtml = `<span class="tag tag-ongoing">Ongoing</span>`;
+      } else {
+        const rem = Math.ceil((parseDate(ev.end) - TODAY) / (1000 * 60 * 60 * 24));
+        if (rem <= 7) badgeHtml = `<span class="tag tag-urgent">${rem <= 1 ? "Ends Tomorrow" : rem + "d left"}</span>`;
+        else badgeHtml = `<span class="tag tag-active">${rem}d left</span>`;
+      }
+
+      const sDate = parseDate(ev.start);
+      const eDate = ev.end ? parseDate(ev.end) : WIN_END;
+      const sPct = getPct(sDate);
+      const ePct = getPct(eDate);
+      const wPct = Math.max(1.2, ePct - sPct);
+
+      rowsHtml += `
+        <tr class="${phase === "past" ? "row-past" : ""}">
+          <td class="col-ev">
+            <div class="ev-title">${ev.kind === "banner" ? "★ " : ""}${ev.title}</div>
+            <div class="ev-note">${ev.note}</div>
+          </td>
+          <td class="col-dt">${formatDate(ev.start)} – ${formatDate(ev.end)}</td>
+          <td class="col-st">${badgeHtml}</td>
+          <td class="col-tr">
+            <div class="track-container" title="${ev.title}: ${formatDate(ev.start)} – ${formatDate(ev.end)}">
+              <div class="today-marker" style="left: ${todayPct}%;"></div>
+              <div class="track-bar ${gMeta.barClass} ${ev.kind === "banner" ? "is-banner" : ""}" style="left: ${sPct}%; width: ${wPct}%;"></div>
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+
+    const bodyDiv = document.createElement("div");
+    bodyDiv.className = "section-body";
+    bodyDiv.innerHTML = `
+      ${dailyStripHtml}
+      <div class="timeline-wrapper">
+        <table class="timeline-table">
+          <thead>
+            <tr>
+              <th class="col-ev">Event / Banner (★ = Banner)</th>
+              <th class="col-dt">Schedule</th>
+              <th class="col-st">Status</th>
+              <th class="col-tr">
+                <div class="axis-header">
+                  <span class="axis-tick" style="left: ${nov19Pct}%;">Nov 19</span>
+                  <span class="axis-tick" style="left: ${nov30Pct}%;">Nov 30</span>
+                  <span class="axis-today" style="left: ${todayPct}%;">Dec 10</span>
+                  <span class="axis-tick" style="left: ${dec23Pct}%;">Dec 23</span>
+                  <span class="axis-tick" style="left: ${jan4Pct}%;">Jan 4</span>
+                  <span class="axis-tick" style="left: ${jan20Pct}%;">Jan 20</span>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+
+    section.appendChild(header);
+    section.appendChild(bodyDiv);
+    container.appendChild(section);
+  });
+
+  document.getElementById("statTotal").textContent = countTotal;
+  document.getElementById("statActive").textContent = countActive;
+  document.getElementById("statUpcoming").textContent = countUpcoming;
+  document.getElementById("statPast").textContent = countPast;
+  document.getElementById("emptyState").style.display = countTotal === 0 ? "block" : "none";
+
+  // Auto-scroll Morimens daily strip to today's card
+  const scrollContainer = document.getElementById("moriDailyScroll");
+  if (scrollContainer) {
+    const todayCard = scrollContainer.querySelector(".is-today");
+    if (todayCard) {
+      scrollContainer.scrollLeft = Math.max(0, todayCard.offsetLeft - 60);
+    }
+  }
+}
+
+document.querySelectorAll("#gameFilters .btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const g = btn.getAttribute("data-game");
+    if (g === "all") {
+      if (activeGames.size === ALLOWED_GAMES.length) activeGames.clear();
+      else activeGames = new Set(ALLOWED_GAMES);
+    } else {
+      if (activeGames.has(g)) activeGames.delete(g);
+      else activeGames.add(g);
+    }
+
+    document.querySelectorAll("#gameFilters .btn").forEach(b => {
+      const bg = b.getAttribute("data-game");
+      if (bg === "all") b.classList.toggle("active", activeGames.size === ALLOWED_GAMES.length);
+      else b.classList.toggle("active", activeGames.has(bg));
+    });
+    render();
+  });
+});
+
+document.getElementById("phaseFilter").addEventListener("change", render);
+document.getElementById("kindFilter").addEventListener("change", render);
+document.getElementById("searchInput").addEventListener("input", render);
+
+render();
+</script>
+</body>
+</html>
