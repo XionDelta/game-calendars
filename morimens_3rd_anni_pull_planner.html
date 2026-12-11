@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Morimens 3rd Anniversary Full Pull Planner (Nov 30, 2026 – Jan 4, 2027)</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --surface: #131a27;
+    --surface-2: #192234;
+    --surface-hover: #1e293e;
+    --border: #263248;
+    --text: #e8eef7;
+    --text-muted: #93a4be;
+    --accent: #38bdf8;
+    --accent-dim: rgba(56, 189, 248, 0.14);
+    --safe: #34d399;
+    --safe-bg: rgba(52, 211, 153, 0.14);
+    --warn: #fbbf24;
+    --warn-bg: rgba(251, 191, 36, 0.14);
+    --danger: #f87171;
+    --danger-bg: rgba(248, 113, 113, 0.14);
+    --radius: 12px;
+    --accent-amber: #fbbf24;
+    --accent-purple: #c084fc;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 24px 16px 48px;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  button {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  button:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+  }
+
+  button.primary {
+    background: var(--accent-dim);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #7dd3fc;
+  }
+
+  button.primary:hover {
+    background: rgba(56, 189, 248, 0.25);
+  }
+
+  .live-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.12) 0%, rgba(19, 26, 39, 0.95) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: var(--radius);
+    padding: 11px 16px;
+    margin-bottom: 18px;
+    font-size: 0.85rem;
+  }
+
+  .live-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--safe);
+    box-shadow: 0 0 8px var(--safe);
+    flex-shrink: 0;
+  }
+
+  .live-active-name {
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .live-right {
+    color: #7dd3fc;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .grid-top {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 860px) {
+    .grid-top {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+
+  .card-title {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .bank-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+  }
+
+  .input-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  input[type="number"], input[type="text"] {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="number"]:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .toggle-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .toggle-pill:hover {
+    border-color: #3b4d6e;
+  }
+
+  .toggle-pill.active {
+    border-color: rgba(56, 189, 248, 0.55);
+    background: rgba(56, 189, 248, 0.07);
+  }
+
+  .toggle-info .t-name {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .toggle-info .t-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .info-box {
+    margin-top: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px 13px;
+    width: 49%;
+  }
+
+  .info-title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .info-label {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .toggle-val {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--safe);
+    white-space: nowrap;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .stat-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px 13px;
+  }
+
+  .stat-label {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .stat-value {
+    font-size: 1.32rem;
+    font-weight: 800;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-sub {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .c-safe { color: var(--safe); }
+  .c-warn { color: var(--warn); }
+  .c-danger { color: var(--danger); }
+  .c-accent { color: var(--accent); }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+  }
+
+  .toolbar-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .search-box {
+    width: 205px !important;
+    font-size: 0.84rem !important;
+    font-weight: 400 !important;
+  }
+
+  .filter-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .filter-check input {
+    accent-color: var(--accent);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+  }
+
+  th {
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  th.num, td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th.center, td.center {
+    text-align: center;
+  }
+
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(38, 50, 72, 0.65);
+    font-size: 0.9rem;
+    vertical-align: middle;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover td {
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  tr.row-skipped {
+    opacity: 0.65;
+  }
+
+  tr.row-pulled {
+    background: rgba(52, 211, 153, 0.06);
+  }
+
+  tr.row-past td.date-text {
+    color: #64748b;
+  }
+
+  tr.row-today {
+    background: rgba(56, 189, 248, 0.09);
+    opacity: 1 !important;
+  }
+
+  tr.row-today td:first-child {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .today-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(56, 189, 248, 0.22);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .ended-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: rgba(100, 116, 139, 0.18);
+    color: #94a3b8;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .type-badge {
+    
+    align-items: center;
+    
+    padding: 1px 3px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-awakener {
+    background: rgba(192, 132, 252, 0.15);
+    color: var(--accent-purple);
+    border: 1px solid rgba(192, 132, 252, 0.35);
+  }
+
+  .badge-wod {
+    background: rgba(251, 191, 36, 0.14);
+    color: var(--accent-amber);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+  }
+
+  .target-name {
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .date-text {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  input[type="checkbox"].plan-check {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  input[type="checkbox"].pulled-check {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--safe);
+    cursor: pointer;
+  }
+
+  .spent-input {
+    width: 68px !important;
+    padding: 4px 7px !important;
+    font-size: 0.84rem !important;
+    text-align: right;
+  }
+
+  .bp-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 0.86rem;
+  }
+
+  .bp-safe {
+    background: var(--safe-bg);
+    color: var(--safe);
+  }
+
+  .bp-warn {
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+
+  .bp-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  .bp-done {
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .legend {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding: 0 4px;
+  }
+
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Morimens 3rd Anniversary Pull Planner</h1>
+      <div class="subtitle">Complete "When the Galaxy Shines" Rotation &amp; G-Tulu Banners (Nov 30, 2026 – Jan 4, 2027) &bull; Hard Guarantees: 90 / 60</div>
+    </div>
+    <div class="header-actions">
+      <button class="primary" onclick="saveToBrowser()">Save Progress</button>
+      <button onclick="resetAll()">Reset All</button>
+    </div>
+  </header>
+
+  <div class="live-bar">
+    <div class="live-left">
+      <span class="live-dot" id="liveDot"></span>
+      <span id="liveRotationText">Checking current GMT rotation...</span>
+    </div>
+    <div class="live-right" id="liveCountdownText"></div>
+  </div>
+
+  <div class="grid-top">
+    <div class="card">
+      <div class="card-title">
+        <span>Pull Bank &amp; Income Sources</span>
+        <span id="saveStatus" style="font-size:0.75rem; color:var(--safe); text-transform:none; letter-spacing:0;"></span>
+      </div>
+      <div class="bank-controls">
+        <div class="input-group">
+          <label for="basePulls">Current Saved Pulls</label>
+          <div class="input-row">
+            <input type="number" id="basePulls" min="0" max="9999" value="0" oninput="recalc()" />
+          </div>
+        </div>
+
+        <div class="toggle-pill" id="toggleArc1" onclick="toggleBonus('arc1')">
+          <div class="toggle-info">
+            <div class="t-name">Arc 1 Clear Rewards</div>
+            <div class="t-sub">Remaining story cores</div>
+          </div>
+          <div class="toggle-val">+100</div>
+        </div>
+
+        <div class="toggle-pill" id="toggleEvents" onclick="toggleBonus('events')">
+          <div class="toggle-info">
+            <div class="t-name">Dec Logins &amp; Events</div>
+            <div class="t-sub">Freebies through Jan 4</div>
+          </div>
+          <div class="toggle-val">+40</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-title">Hard Pity</div>
+        <div class="info-label">Awakener: 90</div>
+        <div class="info-label">WOD: 60</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Live Budget &amp; Cost Summary</span></div>
+      <div class="summary-grid">
+        <div class="stat-box">
+          <div class="stat-label">Available Pull Pool</div>
+          <div class="stat-value c-accent" id="statAvailable">0</div>
+          <div class="stat-sub" id="statSpentSub">0 spent so far &bull; 0 total pool</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Remaining Worst-Case Cost</div>
+          <div class="stat-value" id="statWorst">0</div>
+          <div class="stat-sub" id="statAvgSub">Avg expected: ~0 pulls</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Surplus / Deficit (Hard Pity)</div>
+          <div class="stat-value" id="statBuffer">0</div>
+          <div class="stat-sub" id="statBufferNote">No targets selected yet</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Selected Targets</div>
+          <div class="stat-value" id="statCount">0</div>
+          <div class="stat-sub" id="statRemainingCount">0 remaining to pull</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <button onclick="selectAll(true)">Select All (70)</button>
+      <button onclick="selectAll(false)">Clear All</button>
+    </div>
+    <div class="toolbar-right">
+      <label class="filter-check">
+        <input type="checkbox" id="filterSelectedOnly" onchange="recalc()" />
+        <span>Selected only</span>
+      </label>
+      <label class="filter-check">
+        <input type="checkbox" id="filterHidePast" checked onchange="recalc()" />
+        <span>Hide ended banners</span>
+      </label>
+      <input type="text" id="searchInput" class="search-box" placeholder="Search name or date..." oninput="recalc()" />
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="center" style="width:54px;">Plan</th>
+          <th>Date (01:00 GMT)</th>
+          <th>Banner Target</th>
+          <th class="num">Pulls Needed<br />Before Summoning</th>
+          <th class="center">Pulled?</th>
+          <th class="num">Actual Spent</th>
+        </tr>
+      </thead>
+      <tbody id="plannerBody"></tbody>
+    </table>
+  </div>
+
+  <div class="legend">
+    <span><strong class="c-safe">Green Breakpoint:</strong> Current remaining pulls cover hard pity from here to Jan 4</span>
+    <span><strong class="c-warn">Yellow Breakpoint:</strong> Covered on average luck, tight on worst-case pity</span>
+    <span><strong class="c-danger">Red Breakpoint:</strong> Exceeds current remaining pull bank</span>
+  </div>
+</div>
+
+<script>
+// Each entry has exact UTC start and end timestamps (01:00:00 UTC = 01:00 AM GMT)
+const DEFAULT_ITEMS = [
+  { id: 'd1_tulu',       date: 'Mon, Nov 30',    start: '2026-11-30T01:00:00Z', end: '2026-12-01T01:00:00Z', type: 'awakener', name: 'Tulu',                      hard: 90, avg: 56, selected: false },
+  { id: 'd1_tulu_w',     date: 'Mon, Nov 30',    start: '2026-11-30T01:00:00Z', end: '2026-12-01T01:00:00Z', type: 'wod',      name: 'Hymn of the Sovereign',     hard: 60, avg: 38, selected: false },
+  { id: 'd2_daffodil',   date: 'Tue, Dec 1',     start: '2026-12-01T01:00:00Z', end: '2026-12-02T01:00:00Z', type: 'awakener', name: 'Daffodil',                  hard: 90, avg: 56, selected: false },
+  { id: 'd2_daffodil_w', date: 'Tue, Dec 1',     start: '2026-12-01T01:00:00Z', end: '2026-12-02T01:00:00Z', type: 'wod',      name: 'Treasured Rarity',          hard: 60, avg: 38, selected: false },
+  { id: 'd3_sorel',      date: 'Wed, Dec 2',     start: '2026-12-02T01:00:00Z', end: '2026-12-03T01:00:00Z', type: 'awakener', name: 'Sorel',                     hard: 90, avg: 56, selected: false },
+  { id: 'd3_sorel_w',    date: 'Wed, Dec 2',     start: '2026-12-02T01:00:00Z', end: '2026-12-03T01:00:00Z', type: 'wod',      name: 'By Rose Alone',             hard: 60, avg: 38, selected: false },
+  { id: 'd4_lily',       date: 'Thu, Dec 3',     start: '2026-12-03T01:00:00Z', end: '2026-12-04T01:00:00Z', type: 'awakener', name: 'Lily',                      hard: 90, avg: 56, selected: false },
+  { id: 'd4_lily_w',     date: 'Thu, Dec 3',     start: '2026-12-03T01:00:00Z', end: '2026-12-04T01:00:00Z', type: 'wod',      name: 'Grace Through Pain',        hard: 60, avg: 38, selected: false },
+  { id: 'd5_murphy',     date: 'Fri, Dec 4',     start: '2026-12-04T01:00:00Z', end: '2026-12-05T01:00:00Z', type: 'awakener', name: 'Murphy',                    hard: 90, avg: 56, selected: false },
+  { id: 'd5_murphy_w',   date: 'Fri, Dec 4',     start: '2026-12-04T01:00:00Z', end: '2026-12-05T01:00:00Z', type: 'wod',      name: 'Shrouded Birth',            hard: 60, avg: 38, selected: false },
+  { id: 'd6_wanda',      date: 'Sat, Dec 5',     start: '2026-12-05T01:00:00Z', end: '2026-12-06T01:00:00Z', type: 'awakener', name: 'Wanda',                     hard: 90, avg: 56, selected: false },
+  { id: 'd6_wanda_w',    date: 'Sat, Dec 5',     start: '2026-12-05T01:00:00Z', end: '2026-12-06T01:00:00Z', type: 'wod',      name: "Queen's Edict",             hard: 60, avg: 38, selected: false },
+  { id: 'd7_salvador',   date: 'Sun, Dec 6',     start: '2026-12-06T01:00:00Z', end: '2026-12-07T01:00:00Z', type: 'awakener', name: 'Salvador',                  hard: 90, avg: 56, selected: false },
+  { id: 'd7_salvador_w', date: 'Sun, Dec 6',     start: '2026-12-06T01:00:00Z', end: '2026-12-07T01:00:00Z', type: 'wod',      name: 'Tablet of Scriptures',      hard: 60, avg: 38, selected: false },
+  { id: 'd8_24',         date: 'Mon, Dec 7',     start: '2026-12-07T01:00:00Z', end: '2026-12-08T01:00:00Z', type: 'awakener', name: '24',                        hard: 90, avg: 56, selected: false },
+  { id: 'd8_24_w',       date: 'Mon, Dec 7',     start: '2026-12-07T01:00:00Z', end: '2026-12-08T01:00:00Z', type: 'wod',      name: 'Aberrant Devour',           hard: 60, avg: 38, selected: false },
+  { id: 'd9_thais',      date: 'Tue, Dec 8',     start: '2026-12-08T01:00:00Z', end: '2026-12-09T01:00:00Z', type: 'awakener', name: 'Thais',                     hard: 90, avg: 56, selected: false },
+  { id: 'd9_thais_w',    date: 'Tue, Dec 8',     start: '2026-12-08T01:00:00Z', end: '2026-12-09T01:00:00Z', type: 'wod',      name: 'Merciful Nurturing',        hard: 60, avg: 38, selected: false },
+  { id: 'd10_miryam',    date: 'Wed, Dec 9',     start: '2026-12-09T01:00:00Z', end: '2026-12-10T01:00:00Z', type: 'awakener', name: 'Miryam',                    hard: 90, avg: 56, selected: false },
+  { id: 'd10_miryam_w',  date: 'Wed, Dec 9',     start: '2026-12-09T01:00:00Z', end: '2026-12-10T01:00:00Z', type: 'wod',      name: 'Power of the Pious',        hard: 60, avg: 38, selected: false },
+  { id: 'd11_horla',     date: 'Thu, Dec 10',    start: '2026-12-10T01:00:00Z', end: '2026-12-11T01:00:00Z', type: 'awakener', name: 'Horla',                     hard: 90, avg: 56, selected: false },
+  { id: 'd11_horla_w',   date: 'Thu, Dec 10',    start: '2026-12-10T01:00:00Z', end: '2026-12-11T01:00:00Z', type: 'wod',      name: 'The Last Verse',            hard: 60, avg: 38, selected: false },
+  { id: 'd12_ryker',     date: 'Fri, Dec 11',    start: '2026-12-11T01:00:00Z', end: '2026-12-12T01:00:00Z', type: 'awakener', name: 'Ryker',                     hard: 90, avg: 56, selected: false },
+  { id: 'd12_ryker_w',   date: 'Fri, Dec 11',    start: '2026-12-11T01:00:00Z', end: '2026-12-12T01:00:00Z', type: 'wod',      name: 'Hour of Fortune',           hard: 60, avg: 38, selected: false },
+  { id: 'd13_hameln',    date: 'Sat, Dec 12',    start: '2026-12-12T01:00:00Z', end: '2026-12-13T01:00:00Z', type: 'awakener', name: 'Hameln',                    hard: 90, avg: 56, selected: false },
+  { id: 'd13_hameln_w',  date: 'Sat, Dec 12',    start: '2026-12-12T01:00:00Z', end: '2026-12-13T01:00:00Z', type: 'wod',      name: 'Eternal Requiem',           hard: 60, avg: 38, selected: false },
+  { id: 'd14_helotc',    date: 'Sun, Dec 13',    start: '2026-12-13T01:00:00Z', end: '2026-12-14T01:00:00Z', type: 'awakener', name: 'Helot: Catena',             hard: 90, avg: 56, selected: false },
+  { id: 'd14_helotc_w',  date: 'Sun, Dec 13',    start: '2026-12-13T01:00:00Z', end: '2026-12-14T01:00:00Z', type: 'wod',      name: 'Drowning in Crimson',       hard: 60, avg: 38, selected: false },
+  { id: 'd15_tawil',     date: 'Mon, Dec 14',    start: '2026-12-14T01:00:00Z', end: '2026-12-15T01:00:00Z', type: 'awakener', name: 'Tawil',                     hard: 90, avg: 56, selected: false },
+  { id: 'd15_tawil_w',   date: 'Mon, Dec 14',    start: '2026-12-14T01:00:00Z', end: '2026-12-15T01:00:00Z', type: 'wod',      name: 'Wheel Unseen',              hard: 60, avg: 38, selected: false },
+  { id: 'd16_dolli',     date: 'Tue, Dec 15',    start: '2026-12-15T01:00:00Z', end: '2026-12-16T01:00:00Z', type: 'awakener', name: 'Doll: Inferno',             hard: 90, avg: 56, selected: false },
+  { id: 'd16_dolli_w',   date: 'Tue, Dec 15',    start: '2026-12-15T01:00:00Z', end: '2026-12-16T01:00:00Z', type: 'wod',      name: 'Manikin of Oblivion',       hard: 60, avg: 38, selected: false },
+  { id: 'd17_clem',      date: 'Wed, Dec 16',    start: '2026-12-16T01:00:00Z', end: '2026-12-17T01:00:00Z', type: 'awakener', name: 'Clementine',                hard: 90, avg: 56, selected: false },
+  { id: 'd17_clem_w',    date: 'Wed, Dec 16',    start: '2026-12-16T01:00:00Z', end: '2026-12-17T01:00:00Z', type: 'wod',      name: 'Veiled Anguish',            hard: 60, avg: 38, selected: false },
+  { id: 'd18_corpo',     date: 'Thu, Dec 17',    start: '2026-12-17T01:00:00Z', end: '2026-12-18T01:00:00Z', type: 'awakener', name: 'Corposant',                 hard: 90, avg: 56, selected: false },
+  { id: 'd18_corpo_w',   date: 'Thu, Dec 17',    start: '2026-12-17T01:00:00Z', end: '2026-12-18T01:00:00Z', type: 'wod',      name: 'Flamebound Navigator',      hard: 60, avg: 38, selected: false },
+  { id: 'd19_castor',    date: 'Fri, Dec 18',    start: '2026-12-18T01:00:00Z', end: '2026-12-19T01:00:00Z', type: 'awakener', name: 'Castor',                    hard: 90, avg: 56, selected: false },
+  { id: 'd19_castor_w',  date: 'Fri, Dec 18',    start: '2026-12-18T01:00:00Z', end: '2026-12-19T01:00:00Z', type: 'wod',      name: 'Unbearable Freedom',        hard: 60, avg: 38, selected: false },
+  { id: 'd20_doresain',  date: 'Sat, Dec 19',    start: '2026-12-19T01:00:00Z', end: '2026-12-20T01:00:00Z', type: 'awakener', name: 'Doresain',                  hard: 90, avg: 56, selected: false },
+  { id: 'd20_doresain_w',date: 'Sat, Dec 19',    start: '2026-12-19T01:00:00Z', end: '2026-12-20T01:00:00Z', type: 'wod',      name: 'Kiss of Repose',            hard: 60, avg: 38, selected: false },
+  { id: 'd21_kathigu',   date: 'Sun, Dec 20',    start: '2026-12-20T01:00:00Z', end: '2026-12-21T01:00:00Z', type: 'awakener', name: 'Kathigu-Ra',                hard: 90, avg: 56, selected: false },
+  { id: 'd21_kathigu_w', date: 'Sun, Dec 20',    start: '2026-12-20T01:00:00Z', end: '2026-12-21T01:00:00Z', type: 'wod',      name: 'Amber-Tinted Death',        hard: 60, avg: 38, selected: false },
+  { id: 'd22_pickman',   date: 'Mon, Dec 21',    start: '2026-12-21T01:00:00Z', end: '2026-12-22T01:00:00Z', type: 'awakener', name: 'Pickman',                   hard: 90, avg: 56, selected: false },
+  { id: 'd22_pickman_w', date: 'Mon, Dec 21',    start: '2026-12-21T01:00:00Z', end: '2026-12-22T01:00:00Z', type: 'wod',      name: 'Paradoxical Realism',       hard: 60, avg: 38, selected: false },
+  { id: 'd23_pollux',    date: 'Tue, Dec 22',    start: '2026-12-22T01:00:00Z', end: '2026-12-23T01:00:00Z', type: 'awakener', name: 'Pollux',                    hard: 90, avg: 56, selected: false },
+  { id: 'd23_pollux_w',  date: 'Tue, Dec 22',    start: '2026-12-22T01:00:00Z', end: '2026-12-23T01:00:00Z', type: 'wod',      name: 'Twisted Knight Ballad',     hard: 60, avg: 38, selected: false },
+  { id: 'd24_gmurphy',   date: 'Wed, Dec 23',    start: '2026-12-23T01:00:00Z', end: '2026-12-24T01:00:00Z', type: 'awakener', name: 'Murphy: Fauxborn',          hard: 90, avg: 56, selected: false },
+  { id: 'd24_gmurphy_w', date: 'Wed, Dec 23',    start: '2026-12-23T01:00:00Z', end: '2026-12-24T01:00:00Z', type: 'wod',      name: 'Uteri Somnia',              hard: 60, avg: 38, selected: false },
+  { id: 'd25_mouchette', date: 'Thu, Dec 24',    start: '2026-12-24T01:00:00Z', end: '2026-12-25T01:00:00Z', type: 'awakener', name: 'Mouchette',                 hard: 90, avg: 56, selected: false },
+  { id: 'd25_mouchette_w',date:'Thu, Dec 24',    start: '2026-12-24T01:00:00Z', end: '2026-12-25T01:00:00Z', type: 'wod',      name: 'Doomsday Rampage',          hard: 60, avg: 38, selected: false },
+  { id: 'd26_xu',        date: 'Fri, Dec 25',    start: '2026-12-25T01:00:00Z', end: '2026-12-26T01:00:00Z', type: 'awakener', name: 'Xu',                        hard: 90, avg: 56, selected: false },
+  { id: 'd26_xu_w',      date: 'Fri, Dec 25',    start: '2026-12-25T01:00:00Z', end: '2026-12-26T01:00:00Z', type: 'wod',      name: 'Vain Regrets',              hard: 60, avg: 38, selected: false },
+  { id: 'd27_vortice',   date: 'Sat, Dec 26',    start: '2026-12-26T01:00:00Z', end: '2026-12-27T01:00:00Z', type: 'awakener', name: 'Vortice',                   hard: 90, avg: 56, selected: false },
+  { id: 'd27_vortice_w', date: 'Sat, Dec 26',    start: '2026-12-26T01:00:00Z', end: '2026-12-27T01:00:00Z', type: 'wod',      name: 'The Faraway Eden',          hard: 60, avg: 38, selected: false },
+  { id: 'd28_arachne',   date: 'Sun, Dec 27',    start: '2026-12-27T01:00:00Z', end: '2026-12-28T01:00:00Z', type: 'awakener', name: 'Arachne',                   hard: 90, avg: 56, selected: false },
+  { id: 'd28_arachne_w', date: 'Sun, Dec 27',    start: '2026-12-27T01:00:00Z', end: '2026-12-28T01:00:00Z', type: 'wod',      name: 'Eternal Weave',             hard: 60, avg: 38, selected: false },
+  { id: 'd29_saya',      date: 'Mon, Dec 28',    start: '2026-12-28T01:00:00Z', end: '2026-12-29T01:00:00Z', type: 'awakener', name: 'Saya',                      hard: 90, avg: 56, selected: false },
+  { id: 'd29_saya_w',    date: 'Mon, Dec 28',    start: '2026-12-28T01:00:00Z', end: '2026-12-29T01:00:00Z', type: 'wod',      name: 'Fragrant Morphogenesis',    hard: 60, avg: 38, selected: false },
+  { id: 'd30_pontos',    date: 'Tue, Dec 29',    start: '2026-12-29T01:00:00Z', end: '2026-12-30T01:00:00Z', type: 'awakener', name: 'Pontos',                    hard: 90, avg: 56, selected: false },
+  { id: 'd30_pontos_w',  date: 'Tue, Dec 29',    start: '2026-12-29T01:00:00Z', end: '2026-12-30T01:00:00Z', type: 'wod',      name: 'Living Cage',               hard: 60, avg: 38, selected: false },
+  { id: 'd31_lotanc',    date: 'Wed, Dec 30',    start: '2026-12-30T01:00:00Z', end: '2026-12-31T01:00:00Z', type: 'awakener', name: 'Lotan: Cetarchon',          hard: 90, avg: 56, selected: false },
+  { id: 'd31_lotanc_w',  date: 'Wed, Dec 30',    start: '2026-12-30T01:00:00Z', end: '2026-12-31T01:00:00Z', type: 'wod',      name: 'Cetus Occasus',             hard: 60, avg: 38, selected: false },
+  { id: 'd32_caraboo',   date: 'Thu, Dec 31',    start: '2026-12-31T01:00:00Z', end: '2027-01-01T01:00:00Z', type: 'awakener', name: 'Caraboo',                   hard: 90, avg: 56, selected: false },
+  { id: 'd32_caraboo_w', date: 'Thu, Dec 31',    start: '2026-12-31T01:00:00Z', end: '2027-01-01T01:00:00Z', type: 'wod',      name: 'Honeyed Deceit',            hard: 60, avg: 38, selected: false },
+  { id: 'd33_ogiero',    date: 'Fri, Jan 1',     start: '2027-01-01T01:00:00Z', end: '2027-01-02T01:00:00Z', type: 'awakener', name: 'Ogier: Oathbound',          hard: 90, avg: 56, selected: false },
+  { id: 'd33_ogiero_w',  date: 'Fri, Jan 1',     start: '2027-01-01T01:00:00Z', end: '2027-01-02T01:00:00Z', type: 'wod',      name: 'Ever Sunward',              hard: 60, avg: 38, selected: false },
+  { id: 'd34_vivian',    date: 'Sat, Jan 2',     start: '2027-01-02T01:00:00Z', end: '2027-01-03T01:00:00Z', type: 'awakener', name: 'Vivian',                    hard: 90, avg: 56, selected: false },
+  { id: 'd34_vivian_w',  date: 'Sat, Jan 2',     start: '2027-01-02T01:00:00Z', end: '2027-01-03T01:00:00Z', type: 'wod',      name: "The Seer's Riddle",         hard: 60, avg: 38, selected: false },
+  { id: 'gtulu',         date: 'Nov 30 – Jan 4', start: '2026-11-30T01:00:00Z', end: '2027-01-04T01:00:00Z', type: 'awakener', name: 'Tulu: Godking',             hard: 90, avg: 56, selected: false, multiDay: true },
+  { id: 'gtulu_w',       date: 'Nov 30 – Jan 4', start: '2026-11-30T01:00:00Z', end: '2027-01-04T01:00:00Z', type: 'wod ',     name: 'A Sleepless Wish',          hard: 60, avg: 38, selected: false, multiDay: true },
+].map(item => ({ ...item, pulled: false, spent: 0 }));
+
+let state = {
+  basePulls: 0,
+  arc1: false,
+  events: false,
+  items: JSON.parse(JSON.stringify(DEFAULT_ITEMS))
+};
+
+function getItemStatus(item, nowMs) {
+  const startMs = Date.parse(item.start);
+  const endMs = Date.parse(item.end);
+  if (nowMs >= endMs) return 'ended';
+  if (nowMs >= startMs && nowMs < endMs) return 'active';
+  return 'upcoming';
+}
+
+function formatDuration(ms) {
+  if (ms <= 0) return '0m';
+  const totalSec = Math.floor(ms / 1000);
+  const days = Math.floor(totalSec / 86400);
+  const hrs = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  if (days > 0) return `${days}d ${hrs}h ${mins}m`;
+  return `${hrs}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+}
+
+function updateLiveBanner() {
+  const now = new Date();
+  const nowMs = now.getTime();
+  const rotText = document.getElementById('liveRotationText');
+  const cdText = document.getElementById('liveCountdownText');
+  const dot = document.getElementById('liveDot');
+
+  const gmtStr = now.toUTCString().replace('GMT', 'GMT');
+  const dailyActive = state.items.filter(it => !it.multiDay && getItemStatus(it, nowMs) === 'active');
+
+  if (dailyActive.length > 0) {
+    dot.style.background = 'var(--safe)';
+    dot.style.boxShadow = '0 0 8px var(--safe)';
+    const names = dailyActive.map(it => it.name).join(' & ');
+    const endMs = Date.parse(dailyActive[0].end);
+    rotText.innerHTML = `Active Daily Rotation: <span class="live-active-name">${names}</span> <span style="color:var(--text-muted); font-size:0.78rem;">(${gmtStr})</span>`;
+    cdText.textContent = `Next 01:00 GMT reset in ${formatDuration(endMs - nowMs)}`;
+  } else {
+    const firstStart = Date.parse(state.items[0].start);
+    const lastEnd = Date.parse('2027-01-04T01:00:00Z');
+    if (nowMs < firstStart) {
+      dot.style.background = 'var(--warn)';
+      dot.style.boxShadow = '0 0 8px var(--warn)';
+      rotText.innerHTML = `Anniversary Rotation starts Nov 30, 2026 at 01:00 GMT`;
+      cdText.textContent = `Starts in ${formatDuration(firstStart - nowMs)}`;
+    } else if (nowMs < lastEnd) {
+      dot.style.background = 'var(--accent)';
+      dot.style.boxShadow = '0 0 8px var(--accent)';
+      rotText.innerHTML = `Daily rotation concluded &bull; <span class="live-active-name">Tulu: Godking &amp; A Sleepless Wish</span> still active`;
+      cdText.textContent = `Ends in ${formatDuration(lastEnd - nowMs)}`;
+    } else {
+      dot.style.background = '#64748b';
+      dot.style.boxShadow = 'none';
+      rotText.innerHTML = `3rd Anniversary Banner Schedule Ended (Jan 4, 2027)`;
+      cdText.textContent = '';
+    }
+  }
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('morimens_3rd_anni_blank_planner_v1');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.items)) {
+        state = parsed;
+      }
+    }
+  } catch (e) {}
+  document.getElementById('basePulls').value = state.basePulls;
+  updateBonusUI();
+}
+
+function saveToBrowser(silent = false) {
+  try {
+    localStorage.setItem('morimens_3rd_anni_blank_planner_v1', JSON.stringify(state));
+    if (!silent) {
+      const el = document.getElementById('saveStatus');
+      el.textContent = 'Saved locally';
+      setTimeout(() => { el.textContent = ''; }, 2000);
+    }
+  } catch (e) {}
+}
+
+function resetAll() {
+  state = {
+    basePulls: 0,
+    arc1: false,
+    events: false,
+    items: JSON.parse(JSON.stringify(DEFAULT_ITEMS))
+  };
+  document.getElementById('basePulls').value = state.basePulls;
+  document.getElementById('filterSelectedOnly').checked = false;
+  document.getElementById('filterHidePast').checked = true;
+  document.getElementById('searchInput').value = '';
+  updateBonusUI();
+  recalc();
+  saveToBrowser();
+}
+
+function toggleBonus(key) {
+  state[key] = !state[key];
+  updateBonusUI();
+  recalc();
+  saveToBrowser(true);
+}
+
+function updateBonusUI() {
+  document.getElementById('toggleArc1').classList.toggle('active', state.arc1);
+  document.getElementById('toggleEvents').classList.toggle('active', state.events);
+}
+
+function selectAll(flag) {
+  state.items.forEach(item => {
+    item.selected = flag;
+  });
+  recalc();
+  saveToBrowser(true);
+}
+
+function toggleSelect(idx) {
+  state.items[idx].selected = !state.items[idx].selected;
+  recalc();
+  saveToBrowser(true);
+}
+
+function togglePulled(idx) {
+  const item = state.items[idx];
+  item.pulled = !item.pulled;
+  if (item.pulled && (!item.spent || item.spent === 0)) {
+    item.spent = item.avg;
+  }
+  recalc();
+  saveToBrowser(true);
+}
+
+function updateSpent(idx, val) {
+  const num = Math.max(0, parseInt(val, 10) || 0);
+  state.items[idx].spent = num;
+  recalc(false);
+  saveToBrowser(true);
+}
+
+function recalc(rerenderInputs = true) {
+  const nowMs = Date.now();
+  state.basePulls = Math.max(0, parseInt(document.getElementById('basePulls').value, 10) || 0);
+
+  const totalPool = state.basePulls + (state.arc1 ? 100 : 0) + (state.events ? 40 : 0);
+  let totalSpent = 0;
+  let remHard = 0;
+  let remAvg = 0;
+  let selectedTotal = 0;
+  let selectedRemaining = 0;
+
+  state.items.forEach(item => {
+    if (item.pulled) {
+      totalSpent += (item.spent || 0);
+    }
+    if (item.selected) {
+      selectedTotal++;
+      if (!item.pulled) {
+        selectedRemaining++;
+        remHard += item.hard;
+        remAvg += item.avg;
+      }
+    }
+  });
+
+  const remainingPool = totalPool - totalSpent;
+  const buffer = remainingPool - remHard;
+
+  document.getElementById('statAvailable').textContent = remainingPool;
+  document.getElementById('statSpentSub').textContent = `${totalSpent} spent so far • ${totalPool} total pool`;
+
+  document.getElementById('statWorst').textContent = remHard;
+  document.getElementById('statAvgSub').textContent = `Avg expected: ~${remAvg} pulls`;
+
+  const bufEl = document.getElementById('statBuffer');
+  const noteEl = document.getElementById('statBufferNote');
+  bufEl.textContent = (buffer >= 0 ? '+' : '') + buffer;
+  if (selectedRemaining === 0 && remHard === 0) {
+    bufEl.className = 'stat-value c-safe';
+    noteEl.textContent = 'No remaining targets selected';
+  } else if (buffer >= 0) {
+    bufEl.className = 'stat-value c-safe';
+    noteEl.textContent = '100% guaranteed even on worst pity';
+  } else if (remainingPool >= remAvg) {
+    bufEl.className = 'stat-value c-warn';
+    noteEl.textContent = 'Covered on average luck, tight on hard pity';
+  } else {
+    bufEl.className = 'stat-value c-danger';
+    noteEl.textContent = 'Above average luck needed';
+  }
+
+  document.getElementById('statCount').textContent = `${selectedTotal}`;
+  document.getElementById('statRemainingCount').textContent = `${selectedRemaining} remaining to pull`;
+
+  const breakpoints = new Array(state.items.length).fill(0);
+  const avgBreakpoints = new Array(state.items.length).fill(0);
+  let runningHard = 0;
+  let runningAvg = 0;
+
+  for (let i = state.items.length - 1; i >= 0; i--) {
+    const it = state.items[i];
+    if (it.selected && !it.pulled) {
+      runningHard += it.hard;
+      runningAvg += it.avg;
+    }
+    breakpoints[i] = runningHard;
+    avgBreakpoints[i] = runningAvg;
+  }
+
+  if (!rerenderInputs) {
+    state.items.forEach((it, idx) => {
+      const bpCell = document.getElementById(`bp-cell-${idx}`);
+      if (bpCell) bpCell.innerHTML = renderBreakpointBadge(it, breakpoints[idx], avgBreakpoints[idx], remainingPool);
+    });
+    return;
+  }
+
+  const selectedOnly = document.getElementById('filterSelectedOnly').checked;
+  const hidePast = document.getElementById('filterHidePast').checked;
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+  const tbody = document.getElementById('plannerBody');
+  tbody.innerHTML = '';
+
+  state.items.forEach((item, idx) => {
+    const status = getItemStatus(item, nowMs);
+    const isEnded = status === 'ended';
+    const isToday = status === 'active' && !item.multiDay;
+
+    if (selectedOnly && !item.selected && !item.pulled) return;
+    if (hidePast && isEnded && !item.selected && !item.pulled) return;
+    if (query && !item.name.toLowerCase().includes(query) && !item.date.toLowerCase().includes(query)) return;
+
+    const tr = document.createElement('tr');
+    if (!item.selected && !item.pulled) tr.classList.add('row-skipped');
+    if (item.pulled) tr.classList.add('row-pulled');
+    if (isEnded) tr.classList.add('row-past');
+    if (isToday) tr.classList.add('row-today');
+
+    let statusTag = '';
+    if (isToday) {
+      statusTag = `<span class="today-badge">Live Now</span>`;
+    } else if (isEnded) {
+      statusTag = `<span class="ended-badge">Ended</span>`;
+    }
+
+    tr.innerHTML = `
+      <td class="center">
+        <input type="checkbox" class="plan-check" ${item.selected ? 'checked' : ''} onchange="toggleSelect(${idx})" />
+      </td>
+      <td class="date-text">${item.date}</td>
+      <td><span class="type-badge badge-${item.type}">✦</span> <span class="target-name"> ${item.name}</span></td>
+      <td class="num" id="bp-cell-${idx}">
+        ${renderBreakpointBadge(item, breakpoints[idx], avgBreakpoints[idx], remainingPool)}
+      </td>
+      <td class="center">
+        <input type="checkbox" class="pulled-check" ${item.pulled ? 'checked' : ''} onchange="togglePulled(${idx})" />
+      </td>
+      <td class="num">
+        <input type="number" class="spent-input" min="0" max="999" value="${item.spent || 0}" ${item.pulled ? '' : 'disabled'} oninput="updateSpent(${idx}, this.value)" />
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderBreakpointBadge(item, bpHard, bpAvg, remainingPool) {
+  if (item.pulled) {
+    return `<span class="bp-pill bp-done">Pulled (${item.spent || 0})</span>`;
+  }
+  if (!item.selected) {
+    return `<span class="bp-pill bp-done">Skip (${bpHard})</span>`;
+  }
+  let cls = 'bp-safe';
+  if (remainingPool < bpAvg) cls = 'bp-danger';
+  else if (remainingPool < bpHard) cls = 'bp-warn';
+  return `<span class="bp-pill ${cls}">${bpHard}</span>`;
+}
+
+loadState();
+updateLiveBanner();
+recalc();
+
+let lastMinute = new Date().getUTCMinutes();
+setInterval(() => {
+  updateLiveBanner();
+  const currentMinute = new Date().getUTCMinutes();
+  if (currentMinute !== lastMinute) {
+    lastMinute = currentMinute;
+    recalc();
+  }
+}, 1000);
+</script>
+</body>
+</html>
