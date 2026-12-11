@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gacha Event & Banner Roadmap (NTE, ZZZ, R1999, Morimens)</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181b24;
+    --surface-hover: #212531;
+    --surface-alt: #13161e;
+    --border: #2a2f3d;
+    --border-light: #363c4e;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --today: #ef4444;
+    --today-glow: rgba(239, 68, 68, 0.25);
+
+    --nte-color: #38bdf8;
+    --zzz-color: #facc15;
+    --r1999-color: #fb923c;
+    --morimens-color: #c084fc;
+
+    --cat-banner: #f43f5e;
+    --cat-event: #3b82f6;
+    --cat-login: #10b981;
+    --cat-endgame: #a855f7;
+    --cat-raid: #a855f7;
+    --cat-resource: #f59e0b;
+    --cat-missions: #f59e0b;
+    --cat-skin: #ec4899;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.4;
+    overflow-x: hidden;
+  }
+
+  /* Top Control Bar */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(15, 17, 23, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .title-block h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+
+  .title-block .subtitle {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--today);
+    box-shadow: 0 0 8px var(--today);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover {
+    color: #fff;
+    background: var(--surface-hover);
+  }
+
+  .btn.active {
+    background: #2b3142;
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  .btn-action {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-action:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-light);
+  }
+
+  .btn-today {
+    border-color: rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+  }
+
+  .btn-today:hover {
+    background: rgba(239, 68, 68, 0.15);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Legend Bar */
+  .legend-bar {
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+
+  .date-override {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .date-override input[type="date"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-family: inherit;
+  }
+
+  /* Roadmap Container */
+  .roadmap-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    position: relative;
+    padding-bottom: 40px;
+  }
+
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    min-width: 1450px;
+    position: relative;
+  }
+
+  /* Sticky Left Column */
+  .sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 20;
+    background: var(--bg);
+    border-right: 2px solid var(--border-light);
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.35);
+  }
+
+  .timeline-header-left {
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .timeline-header-right {
+    height: 54px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .months-row {
+    height: 26px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .month-label {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    border-left: 1px solid var(--border-light);
+  }
+
+  .days-row {
+    height: 28px;
+    position: relative;
+  }
+
+  .day-tick {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    border-left: 1px solid var(--border);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+
+  .day-tick.weekend {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .day-tick.is-today {
+    background: rgba(239, 68, 68, 0.25);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* Game Section Headers */
+  .game-header-left {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: #1c202c;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .game-header-left:hover {
+    background: #232837;
+  }
+
+  .game-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .game-pill {
+    width: 4px;
+    height: 18px;
+    border-radius: 2px;
+  }
+
+  .game-count {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+
+  .game-header-right {
+    height: 42px;
+    background: #1c202c;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  /* Event Rows */
+  .event-row-left {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px 0 18px;
+    border-bottom: 1px solid rgba(42, 47, 61, 0.6);
+    background: var(--bg);
+    gap: 10px;
+    transition: background 0.12s ease;
+  }
+
+  .event-row-left:hover,
+  .event-row-left.hovered {
+    background: var(--surface-hover);
+  }
+
+  .event-name-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .cat-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .event-name {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .event-row-left.is-ended .event-name {
+    color: var(--text-dim);
+    text-decoration: line-through;
+  }
+
+  .status-badge {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  .status-urgent {
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+  }
+
+  .status-active {
+    background: rgba(16, 185, 129, 0.14);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+
+  .status-upcoming {
+    background: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+
+  .status-ended {
+    background: rgba(100, 116, 139, 0.12);
+    color: var(--text-dim);
+    border: 1px solid rgba(100, 116, 139, 0.25);
+  }
+
+  .event-row-right {
+    height: 38px;
+    position: relative;
+    border-bottom: 1px solid rgba(42, 47, 61, 0.6);
+    background: var(--bg);
+    transition: background 0.12s ease;
+  }
+
+  .event-row-right:hover,
+  .event-row-right.hovered {
+    background: rgba(33, 37, 49, 0.65);
+  }
+
+  /* Grid Background Lines */
+  .grid-lines-overlay {
+    position: absolute;
+    top: 54px;
+    left: 420px;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .grid-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid rgba(42, 47, 61, 0.45);
+  }
+
+  .grid-line.month-start {
+    border-left: 1px solid rgba(148, 163, 184, 0.28);
+  }
+
+  .grid-line.weekend {
+    background: rgba(255, 255, 255, 0.012);
+  }
+
+  /* Today Vertical Marker */
+  .today-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--today);
+    box-shadow: 0 0 10px var(--today), 0 0 4px var(--today);
+    z-index: 15;
+    pointer-events: none;
+  }
+
+  .today-flag {
+    position: absolute;
+    top: 2px;
+    transform: translateX(-50%);
+    background: var(--today);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+
+  /* Gantt Bars */
+  .gantt-bar {
+    position: absolute;
+    top: 7px;
+    height: 24px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 5;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    transition: transform 0.1s ease, filter 0.15s ease;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .gantt-bar:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+    z-index: 12;
+  }
+
+  .gantt-bar.is-ended {
+    opacity: 0.38;
+    filter: grayscale(0.5);
+  }
+
+  .gantt-bar.clipped-left {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-left: 2px dashed rgba(255, 255, 255, 0.6);
+  }
+
+  .gantt-bar.clipped-right {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: 2px dashed rgba(255, 255, 255, 0.6);
+  }
+
+  /* Floating Tooltip */
+  .tooltip {
+    position: fixed;
+    z-index: 100;
+    background: #1e222d;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 10px 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+    max-width: 340px;
+    display: none;
+  }
+
+  .tooltip-game {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 3px;
+  }
+
+  .tooltip-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .tooltip-meta {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .tooltip-note {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+    font-size: 0.74rem;
+    color: #cbd5e1;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="title-block">
+    <h1>Gacha Event &amp; Banner Roadmap</h1>
+    <div class="subtitle">
+      <span>Nov 20, 2026 &ndash; Mar 15, 2027</span>
+      <span class="live-badge"><span class="live-dot"></span> Tracking: <strong id="currentDateDisplay"></strong></span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <!-- Game Filters -->
+    <div class="filter-group" id="gameFilters">
+      <button class="btn active" data-game="ALL">All Games</button>
+      <button class="btn" data-game="NTE"><span class="dot" style="background: var(--nte-color)"></span>NTE</button>
+      <button class="btn" data-game="Morimens"><span class="dot" style="background: var(--morimens-color)"></span>Morimens</button>
+      <button class="btn" data-game="ZZZ"><span class="dot" style="background: var(--zzz-color)"></span>ZZZ</button>
+      <button class="btn" data-game="R1999"><span class="dot" style="background: var(--r1999-color)"></span>R1999</button>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="filter-group" id="catFilters">
+      <button class="btn active" data-cat="ALL">All Types</button>
+      <button class="btn" data-cat="Banner">Banners</button>
+      <button class="btn" data-cat="Event">Events</button>
+      <button class="btn" data-cat="Login">Logins</button>
+      <button class="btn" data-cat="Resource">2x / Drops</button>
+      <button class="btn" data-cat="Endgame">Endgame</button>
+      <button class="btn" data-cat="Missions">Missions &amp; Archives</button>
+    </div>
+
+    <!-- Status Filters -->
+    <div class="filter-group" id="statusFilters">
+      <button class="btn active" data-status="ALL">All</button>
+      <button class="btn" data-status="ACTIVE_UPCOMING">Active &amp; Upcoming</button>
+      <button class="btn" data-status="ACTIVE">Active Now</button>
+    </div>
+
+    <button class="btn-action btn-today" id="jumpTodayBtn">Jump to Today</button>
+  </div>
+</div>
+
+<div class="legend-bar">
+  <div class="legend-items">
+    <div class="legend-item"><span class="legend-swatch" style="background: var(--cat-banner)"></span>Character Banner</div>
+    <div class="legend-item"><span class="legend-swatch" style="background: var(--cat-event)"></span>Story / Mini-Game Event</div>
+    <div class="legend-item"><span class="legend-swatch" style="background: var(--cat-login)"></span>Login / Free Reward</div>
+    <div class="legend-item"><span class="legend-swatch" style="background: var(--cat-resource)"></span>2x Resource / Farming</div>
+    <div class="legend-item"><span class="legend-swatch" style="background: var(--cat-endgame)"></span>Endgame Rotation</div>
+  </div>
+
+  <div class="date-override">
+    <label for="datePicker">Reference Date:</label>
+    <input type="date" id="datePicker" min="2026-11-20" max="2027-03-15">
+    <button class="btn-action" id="resetTodayBtn" style="padding: 3px 8px; font-size: 0.72rem;">Use System Today</button>
+  </div>
+</div>
+
+<div class="roadmap-wrapper" id="roadmapWrapper">
+  <div class="roadmap-grid" id="roadmapGrid">
+    <!-- Left Sticky Header -->
+    <div class="sticky-col" id="leftColumn">
+      <div class="timeline-header-left">
+        <span>Event / Banner Name</span>
+        <span>Time Remaining</span>
+      </div>
+    </div>
+
+    <!-- Right Timeline Header + Rows -->
+    <div id="rightColumn" style="position: relative;">
+      <div class="timeline-header-right" id="timelineHeaderRight">
+        <div class="months-row" id="monthsRow"></div>
+        <div class="days-row" id="daysRow"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip">
+  <div class="tooltip-game" id="ttGame"></div>
+  <div class="tooltip-title" id="ttTitle"></div>
+  <div class="tooltip-meta" id="ttMeta"></div>
+  <div class="tooltip-note" id="ttNote"></div>
+</div>
+
+<script>
+const ROADMAP_START = "2026-11-20";
+const ROADMAP_END = "2027-03-15";
+const DAY_WIDTH = 22; // px per day for comfortable full-screen reading
+
+const GAMES = [
+  { id: "NTE", name: "Neverness to Everness (NTE)", color: "#38bdf8" },
+  { id: "Morimens", name: "Morimens", color: "#c084fc" },
+  { id: "ZZZ", name: "Zenless Zone Zero (ZZZ)", color: "#facc15" },
+  { id: "R1999", name: "Reverse: 1999 (R1999)", color: "#fb923c" },
+];
+
+const CAT_COLORS = {
+  Banner: "#f43f5e",
+  Event: "#3b82f6",
+  Login: "#10b981",
+  Resource: "#f59e0b",
+  Endgame: "#a855f7",
+  Raid: "#a855f7",
+  Missions: "#f59e0b",
+  Skin: "#ec4899",
+};
+
+const EVENTS = [
+  // Neverness to Everness (NTE)
+  { game: "NTE", cat: "Banner", name: "Version 1.5 Phase 1: Elyms & Shinku Rerun", start: "2026-11-11", end: "2026-12-02", note: "Android Dreams debut banner + Shinku rerun." },
+  { game: "NTE", cat: "Resource", name: "Pixel Surge (2x Material Drops)", start: "2026-11-16", end: "2026-11-23", note: "Double material drop farming event." },
+  { game: "NTE", cat: "Resource", name: "Gold Clash (2x Fons)", start: "2026-11-23", end: "2026-12-07", note: "Double Fons currency event." },
+  { game: "NTE", cat: "Resource", name: "Fons Rush (2x Hethereau Hobbies)", start: "2026-12-07", end: "2026-12-14", note: "Double rewards from Hethereau Hobbies." },
+  { game: "NTE", cat: "Banner", name: "Version 1.5 Phase 2: Exe & Chaos Rerun", start: "2026-12-02", end: "2026-12-23", note: "Version 1.5 second-half character banners." },
+  { game: "NTE", cat: "Login", name: "Circle Gifts (7-Day Login)", start: "2026-11-11", end: "2026-12-23", note: "Version 1.5 login check-in rewards." },
+  { game: "NTE", cat: "Event", name: "Open Roads Ahead / City Logistics", start: "2026-11-11", end: "2026-12-23", note: "Version 1.5 main exploration & logistics event." },
+  { game: "NTE", cat: "Endgame", name: "Hunter's Crucible: Breakthrough", start: "2026-11-11", end: "2026-12-23", note: "Version 1.5 combat challenge mode." },
+  { game: "NTE", cat: "Event", name: "Full Tank Ahead", start: "2026-11-19", end: "2026-12-23", note: "Flagship vehicle mini-game event." },
+  { game: "NTE", cat: "Event", name: "Fishing Frenzy", start: "2026-11-23", end: "2026-12-23", note: "Limited-time fishing activity event." },
+  { game: "NTE", cat: "Event", name: "Tycoon's Deck", start: "2026-12-02", end: "2026-12-23", note: "Card mini-game event." },
+  { game: "NTE", cat: "Event", name: "Magic Lucky Flip", start: "2026-12-10", end: "2026-12-23", note: "Card-flipping reward event." },
+  { game: "NTE", cat: "Banner", name: "Version 1.6 Phase 1: Nitsa & Iroi Rerun", start: "2026-12-23", end: "2027-01-13", note: "Launches with Version 1.6." },
+  { game: "NTE", cat: "Banner", name: "Version 1.6 Phase 2: Ellie", start: "2027-01-13", end: "2027-02-02", note: "Version 1.6 second-half banner." },
+
+  // Morimens
+  // 1. 3rd Anniversary Celebrations & Raids
+  { game: "Morimens", cat: "Login", name: "Beyond the Starry Nights (Free SSR WoD ×16)", start: "2026-11-30", end: "2027-01-04", note: "Log in daily to claim up to 16 copies of commemorative Limited SSR Wheel of Destiny 'A Shore Unreached'." },
+  { game: "Morimens", cat: "Endgame", name: "Ex Stellis (Cumulative Silver Prime Extraction)", start: "2026-11-30", end: "2027-01-04", note: "3rd Anniversary cumulative Silver Prime extraction milestone rewards." },
+  { game: "Morimens", cat: "Endgame", name: "End of the Astral Sea: Bygone Front (Stages 1–4)", start: "2026-12-07", end: "2027-01-04", note: "Playable Part 1 Endgame: Stages 1–3 opened Dec 7 (09:00 UTC+8), Stage 4 opened Dec 11, Final battles & Finale 7-13–7-16 open Dec 21." },
+  { game: "Morimens", cat: "Endgame", name: "End of the Astral Sea: Doomsday Front (Stages 5–8)", start: "2026-12-14", end: "2027-01-04", note: "Playable Part 2 Raid: Stages 5–7 open Dec 14 (09:00 UTC+8), Stage 8 opens Dec 18, Final battles & Finale 7-18–7-21 open Dec 21." },
+  { game: "Morimens", cat: "Login", name: "The Sleepless Oath (300 Free Ethereal Cores)", start: "2026-11-30", end: "2027-03-15", note: "105-day 3rd Anniversary campaign: 100 Cores on login, 100 for clearing Faded Legacy (Arc 1), 100 for Astral Reign (Arc 2). Premium Archives optional." },
+  // 2. Featured Story Events, Shops & Outfits
+  { game: "Morimens", cat: "Event", name: "And Then There Were None (Vivian Event / Shop)", start: "2026-10-19", end: "2026-11-23", note: "Gameplay ended Nov 16; Potion Cauldron shop & Achievements open through Nov 23." },
+  { game: "Morimens", cat: "Event", name: "Dark Side of the Canvas (Pickman Event / Shop)", start: "2026-11-02", end: "2026-12-07", note: "Bizarre Sketch gameplay ran Nov 2–30; Pickman's Studio shop & Achievements ran Nov 30–Dec 7." },
+  { game: "Morimens", cat: "Event", name: "To the Other Shore (Tulu: Godking Event)", start: "2026-11-30", end: "2027-01-11", note: "Nameless Arrival stages run Nov 30–Jan 4; Royal Court Treasures shop & Achievements remain open Jan 4–Jan 11." },
+  { game: "Morimens", cat: "Skin", name: "Turntable: Temporary Text (Ramona 4★ Outfit)", start: "2026-12-25", end: "2027-01-18", note: "Limited-Time Skin Lottery for Ramona's 4-star outfit 'Temporary Text' (first draw free, guaranteed within 10 draws)." },
+  // 3. Archives, Battle Passes & Mission Tracks
+  { game: "Morimens", cat: "Missions", name: "Sneaky Witch O' Clock (Limited Archives)", start: "2026-10-12", end: "2026-11-23", note: "Purchase closed Nov 16; reward claim period extended through Nov 23." },
+  { game: "Morimens", cat: "Missions", name: "Cuckoo At Seven (Free Skin Missions)", start: "2026-11-16", end: "2026-11-30", note: "Complete designated mission objectives to claim a free skin." },
+  { game: "Morimens", cat: "Missions", name: "Aquamarine Dream (Special Archives / Battle Pass)", start: "2026-11-16", end: "2026-11-30", note: "Late-November Archives mission track with optional Premium Archives." },
+  { game: "Morimens", cat: "Missions", name: "Constellated Memories (Cumulative Awakening Milestones)", start: "2026-11-16", end: "2026-11-30", note: "Earn up to 3 Gnosis Primers (50/100/150 pulls) and 1 Refined Gnosis Primer (250 pulls)." },
+  { game: "Morimens", cat: "Missions", name: "Lucky Winner (3rd Anniversary Archives)", start: "2026-11-30", end: "2027-01-04", note: "3rd Anniversary Archives mission track with optional Premium Archives." },
+  { game: "Morimens", cat: "Missions", name: "Blossom Court (3rd Anniversary Archives)", start: "2026-11-30", end: "2027-01-04", note: "3rd Anniversary Archives mission track with optional Premium Archives." },
+  { game: "Morimens", cat: "Missions", name: "L'Heure du Thé (3rd Anniversary Archives)", start: "2026-11-30", end: "2027-01-04", note: "3rd Anniversary Archives mission track with optional Premium Archives." },
+  { game: "Morimens", cat: "Missions", name: "Homecoming Stars (V2.7.0 Preorder Limited Archives)", start: "2026-11-21", end: "2027-01-11", note: "8-pack Limited Archives (1st free). Purchase window closes Jan 4; claim period runs until Jan 11." },
+  // 4. Awakening Banners
+  { game: "Morimens", cat: "Banner", name: "Lily / Pickman / Tulu Reruns", start: "2026-11-02", end: "2026-11-30", note: "November rerun Awakening banners ahead of V2.7.0." },
+  { game: "Morimens", cat: "Banner", name: "When the Galaxy Shines: Miryam (Aequor)", start: "2026-12-09", end: "2026-12-10", note: "Daily rotating banner featuring Miryam & WoD 'Power of the Pious'." },
+  { game: "Morimens", cat: "Banner", name: "When the Galaxy Shines: Horla (Ultra)", start: "2026-12-10", end: "2026-12-11", note: "Daily rotating banner featuring Horla & WoD 'The Last Verse'." },
+  { game: "Morimens", cat: "Banner", name: "When the Galaxy Shines: Ryker (Chaos)", start: "2026-12-11", end: "2026-12-12", note: "Daily rotating banner featuring Ryker & WoD 'Hour of Fortune'." },
+  { game: "Morimens", cat: "Banner", name: "The Long Vigil & Celestial Diadem (Tulu: Godking)", start: "2026-11-30", end: "2027-01-04", note: "V2.7.0 Featured Aequor Awakener 'Tulu: Godking' + SSR WoD 'A Sleepless Wish'." },
+  { game: "Morimens", cat: "Banner", name: "Faded Legacy Triple Awakening (Chaos / Aequor / Caro / Ultra)", start: "2026-11-30", end: "2027-01-04", note: "4 realm-specific Fated Soirée 5x banners (Hameln/Tawil/24, Tulu/Murphy/Miryam, Salvador/Thais/Helot:Catena, Horla/Daffodil/Wanda)." },
+  { game: "Morimens", cat: "Banner", name: "Astral Reign Triple Awakening (Chaos / Aequor / Caro / Ultra)", start: "2026-11-30", end: "2027-01-04", note: "4 realm-specific Fated Soirée 5x banners (Vivian/Lotan/Ogier, Pontos/Murphy:Fauxborn/Vortice, Doresain/Saya/Caraboo, Arachne/Castor/Pollux)." },
+
+  // Zenless Zone Zero (ZZZ)
+  { game: "ZZZ", cat: "Event", name: "Spooky Funhouse Tales", start: "2026-10-22", end: "2026-11-30", note: "Version 3.3 seasonal event." },
+  { game: "ZZZ", cat: "Event", name: "Trails of the Hobbling Crow", start: "2026-11-11", end: "2026-11-30", note: "Version 3.3 late-patch event." },
+  { game: "ZZZ", cat: "Banner", name: "Version 3.3 Phase 2: Severian & Norma", start: "2026-11-11", end: "2026-12-01", note: "Version 3.3 second-half agent banners." },
+  { game: "ZZZ", cat: "Login", name: "En-Nah Into Your Lap (v3.3)", start: "2026-11-11", end: "2026-12-01", note: "10 Boopons check-in event." },
+  { game: "ZZZ", cat: "Endgame", name: "Shiyu Defense: Critical Node", start: "2026-11-27", end: "2026-12-11", note: "Bi-weekly endgame rotation." },
+  { game: "ZZZ", cat: "Event", name: "Speak Your Mind Tea Party!", start: "2026-12-09", end: "2027-01-04", note: "Version 3.4 social/story event." },
+  { game: "ZZZ", cat: "Banner", name: "Version 3.4 Phase 1: Sunbringer & Robin (HSR Collab)", start: "2026-12-02", end: "2027-01-12", note: "Honkai: Star Rail crossover featuring Sunbringer & Robin." },
+  { game: "ZZZ", cat: "Login", name: "Special Visitor (Free S-Rank Robin)", start: "2026-12-02", end: "2027-01-12", note: "Claim free collab S-Rank Agent Robin during v3.4." },
+  { game: "ZZZ", cat: "Event", name: "Lost in a Theatrical Dream", start: "2026-12-02", end: "2027-01-12", note: "Version 3.4 flagship event." },
+  { game: "ZZZ", cat: "Login", name: "All-New Program & The Final Callback", start: "2026-12-02", end: "2027-01-12", note: "v3.4 login bonuses & character audition trials." },
+  { game: "ZZZ", cat: "Event", name: "Opening Act: Enter the Knight", start: "2026-12-02", end: "2027-01-12", note: "2-person relay battle combat event." },
+  { game: "ZZZ", cat: "Event", name: "Potential Hypothesis: Thundering Feather", start: "2026-12-02", end: "2027-01-12", note: "Version 3.4 combat/agent event." },
+  { game: "ZZZ", cat: "Login", name: "Pom-Pom Plush 7-Day Login Event", start: "2026-12-23", end: "2027-01-12", note: "240 Polychrome + collab accessory." },
+  { game: "ZZZ", cat: "Banner", name: "Version 3.4 Phase 2: Alice Thymefield Rerun", start: "2027-01-01", end: "2027-01-12", note: "Rerun banner ending with v3.4." },
+  { game: "ZZZ", cat: "Event", name: "Filmgoer Thank-You Gift", start: "2027-01-01", end: "2027-01-12", note: "Cumulative top-up milestone rewards." },
+  { game: "ZZZ", cat: "Resource", name: "Data Bounty: Combat Simulation (2x Drops)", start: "2027-01-07", end: "2027-01-12", note: "Double combat simulation material drops." },
+  { game: "ZZZ", cat: "Endgame", name: "Annihilation Simulacrum (Season 2)", start: "2026-10-21", end: "2027-01-13", note: "Seasonal endgame challenge." },
+  { game: "ZZZ", cat: "Event", name: "Enigma of the Labyrinth: Auction Tycoon", start: "2026-12-02", end: "2027-01-13", note: "4-player bidding mini-game mode." },
+  { game: "ZZZ", cat: "Event", name: "Return to Ridu: Dreams Reborn", start: "2026-12-02", end: "2027-01-13", note: "Returnee invite & web reward event." },
+  { game: "ZZZ", cat: "Banner", name: "Version 3.4 Phase 2: Kafka (HSR Collab)", start: "2027-01-01", end: "2027-01-21", note: "Extended HSR collab banner running until Jan 21." },
+  { game: "ZZZ", cat: "Endgame", name: "Threshold Simulation: Myriad Endgame", start: "2026-02-06", end: "2027-01-31", note: "Long-term endgame rotation." },
+
+  // Reverse: 1999 (R1999)
+  { game: "R1999", cat: "Banner", name: "Hedone (6-Star Mineral Banner)", start: "2026-11-05", end: "2026-11-26", note: "Version 3.9 Phase 1 rate-up banner." },
+  { game: "R1999", cat: "Event", name: "Of Mortals and Immortality", start: "2026-11-05", end: "2026-11-26", note: "Hedone character story event." },
+  { game: "R1999", cat: "Event", name: "Rekindled! Games of the Summer-Gold Sea", start: "2026-11-05", end: "2026-12-14", note: "Version 3.9 main story event." },
+  { game: "R1999", cat: "Event", name: "A Flowing Feast (Time-Limited Re-Release)", start: "2026-12-04", end: "2026-12-14", note: "Event stages end Dec 14; shop stays open through Dec 17." },
+  { game: "R1999", cat: "Event", name: "Musae's Arcade", start: "2026-11-07", end: "2026-12-17", note: "Version 3.9 arcade mini-game event." },
+  { game: "R1999", cat: "Banner", name: "Boon of the Water Selector & Reruns", start: "2026-11-05", end: "2026-12-17", note: "3-Character Selector + Enigma, Brume, Ms. Stranger reruns." },
+  { game: "R1999", cat: "Banner", name: "Narcissus (6-Star Beast Banner)", start: "2026-11-26", end: "2026-12-17", note: "Version 3.9 Phase 2 rate-up banner." },
+  { game: "R1999", cat: "Event", name: "Of All Ripples, the Quietest", start: "2026-11-26", end: "2026-12-17", note: "Narcissus character story event." },
+  { game: "R1999", cat: "Login", name: "A Glimpse of the Legend (v4.0 Teaser)", start: "2026-12-10", end: "2026-12-17", note: "Version 4.0 countdown teaser event (400 Clear Drops)." },
+  { game: "R1999", cat: "Event", name: "Pa gur yv y porthaur? (v4.0 Main Event)", start: "2026-12-17", end: "2027-01-25", note: "Version 4.0 flagship story event." },
+  { game: "R1999", cat: "Banner", name: "Huntsworn Lilya (6-Star Star Limited)", start: "2026-12-17", end: "2027-01-28", note: "Version 4.0 Limited 6-star banner." },
+  { game: "R1999", cat: "Event", name: "To the Sky Once Young", start: "2026-12-17", end: "2027-01-28", note: "Huntsworn Lilya character story." },
+  { game: "R1999", cat: "Event", name: "Critters Fry-Day", start: "2026-12-17", end: "2027-01-28", note: "Version 4.0 activity mini-game." },
+  { game: "R1999", cat: "Login", name: "Mystery Box Carnival: Night of Endless Melodies", start: "2026-12-17", end: "2027-01-28", note: "Free 5-star character + 10 pulls login event." },
+  { game: "R1999", cat: "Banner", name: "Beryl Rerun Banner (6-Star)", start: "2026-12-18", end: "2027-01-28", note: "Version 4.0 rerun banner." },
+  { game: "R1999", cat: "Login", name: "Everlasting Euphony (Free Regulus Garment)", start: "2026-12-24", end: "2027-01-28", note: "Login event awarding free Regulus skin." },
+  { game: "R1999", cat: "Banner", name: "Drake (6-Star Beast Banner)", start: "2027-01-07", end: "2027-01-28", note: "Version 4.0 Phase 2 new 6-star banner." },
+  { game: "R1999", cat: "Event", name: "The Unsworn", start: "2027-01-07", end: "2027-01-28", note: "Drake character story event." },
+  { game: "R1999", cat: "Event", name: "Critter Crash", start: "2027-01-07", end: "2027-01-28", note: "Version 4.0 Phase 2 arcade mode." },
+];
+
+// Parse YYYY-MM-DD in UTC midnight to prevent DST/timezone drift
+function parseUTC(dateStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return Date.UTC(y, m - 1, d);
+}
+
+function formatUTC(ms) {
+  const dt = new Date(ms);
+  return dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
+function formatShortUTC(ms) {
+  const dt = new Date(ms);
+  return dt.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+}
+
+function toInputDateStr(ms) {
+  const dt = new Date(ms);
+  const y = dt.getUTCFullYear();
+  const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(dt.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function getSystemTodayUTC() {
+  const now = new Date();
+  return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+const MS_PER_DAY = 86400000;
+const startMs = parseUTC(ROADMAP_START);
+const endMs = parseUTC(ROADMAP_END);
+const totalDays = Math.round((endMs - startMs) / MS_PER_DAY) + 1;
+const timelineWidth = totalDays * DAY_WIDTH;
+
+let currentTodayMs = getSystemTodayUTC();
+// Clamp initial reference date if system clock is outside roadmap range
+if (currentTodayMs < startMs || currentTodayMs > endMs) {
+  currentTodayMs = parseUTC("2026-12-11");
+}
+
+let activeGameFilter = "ALL";
+let activeCatFilter = "ALL";
+let activeStatusFilter = "ALL";
+const collapsedGames = new Set();
+
+const datePicker = document.getElementById("datePicker");
+const currentDateDisplay = document.getElementById("currentDateDisplay");
+const leftColumn = document.getElementById("leftColumn");
+const rightColumn = document.getElementById("rightColumn");
+const monthsRow = document.getElementById("monthsRow");
+const daysRow = document.getElementById("daysRow");
+const roadmapGrid = document.getElementById("roadmapGrid");
+const roadmapWrapper = document.getElementById("roadmapWrapper");
+const tooltip = document.getElementById("tooltip");
+
+rightColumn.style.width = timelineWidth + "px";
+roadmapGrid.style.minWidth = (420 + timelineWidth) + "px";
+
+function getEventStatus(ev, todayMs) {
+  const s = parseUTC(ev.start);
+  const e = parseUTC(ev.end);
+
+  if (todayMs > e) {
+    const ago = Math.round((todayMs - e) / MS_PER_DAY);
+    return {
+      code: "ENDED",
+      label: ago === 1 ? "Ended 1d ago" : `Ended ${ago}d ago`,
+      badgeClass: "status-ended",
+      isEnded: true
+    };
+  }
+  if (todayMs < s) {
+    const inDays = Math.round((s - todayMs) / MS_PER_DAY);
+    return {
+      code: "UPCOMING",
+      label: inDays === 1 ? "Starts in 1d" : `Starts in ${inDays}d`,
+      badgeClass: "status-upcoming",
+      isEnded: false
+    };
+  }
+  const rem = Math.round((e - todayMs) / MS_PER_DAY);
+  if (rem === 0) {
+    return {
+      code: "ACTIVE",
+      label: "Ends today",
+      badgeClass: "status-urgent",
+      isEnded: false
+    };
+  }
+  if (rem <= 3) {
+    return {
+      code: "ACTIVE",
+      label: `${rem}d left`,
+      badgeClass: "status-urgent",
+      isEnded: false
+    };
+  }
+  return {
+    code: "ACTIVE",
+    label: `${rem}d left`,
+    badgeClass: "status-active",
+    isEnded: false
+  };
+}
+
+function renderTimelineHeader() {
+  monthsRow.innerHTML = "";
+  daysRow.innerHTML = "";
+
+  // Remove old background grid lines & today line
+  document.querySelectorAll(".grid-lines-overlay, .today-line").forEach(el => el.remove());
+
+  const gridOverlay = document.createElement("div");
+  gridOverlay.className = "grid-lines-overlay";
+  gridOverlay.style.width = timelineWidth + "px";
+
+  let currentMonth = -1;
+  let monthStartPx = 0;
+  let monthName = "";
+
+  for (let i = 0; i < totalDays; i++) {
+    const dayMs = startMs + i * MS_PER_DAY;
+    const dt = new Date(dayMs);
+    const m = dt.getUTCMonth();
+    const y = dt.getUTCFullYear();
+    const d = dt.getUTCDate();
+    const dow = dt.getUTCDay();
+    const leftPx = i * DAY_WIDTH;
+    const isWeekend = (dow === 0 || dow === 6);
+    const isToday = (dayMs === currentTodayMs);
+
+    // Month header tracking
+    if (m !== currentMonth) {
+      if (currentMonth !== -1) {
+        const mDiv = document.createElement("div");
+        mDiv.className = "month-label";
+        mDiv.style.left = monthStartPx + "px";
+        mDiv.style.width = (leftPx - monthStartPx) + "px";
+        mDiv.textContent = monthName;
+        monthsRow.appendChild(mDiv);
+      }
+      currentMonth = m;
+      monthStartPx = leftPx;
+      monthName = dt.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+    }
+
+    // Day tick
+    const tick = document.createElement("div");
+    tick.className = "day-tick" + (isWeekend ? " weekend" : "") + (isToday ? " is-today" : "");
+    tick.style.left = leftPx + "px";
+    tick.style.width = DAY_WIDTH + "px";
+    tick.textContent = d;
+    daysRow.appendChild(tick);
+
+    // Background vertical line
+    const line = document.createElement("div");
+    line.className = "grid-line" + (d === 1 ? " month-start" : "") + (isWeekend ? " weekend" : "");
+    line.style.left = leftPx + "px";
+    line.style.width = DAY_WIDTH + "px";
+    gridOverlay.appendChild(line);
+  }
+
+  // Final month label
+  const lastMDiv = document.createElement("div");
+  lastMDiv.className = "month-label";
+  lastMDiv.style.left = monthStartPx + "px";
+  lastMDiv.style.width = (timelineWidth - monthStartPx) + "px";
+  lastMDiv.textContent = monthName;
+  monthsRow.appendChild(lastMDiv);
+
+  roadmapGrid.appendChild(gridOverlay);
+
+  // Render Today vertical marker
+  if (currentTodayMs >= startMs && currentTodayMs <= endMs) {
+    const dayIndex = Math.round((currentTodayMs - startMs) / MS_PER_DAY);
+    const todayPx = dayIndex * DAY_WIDTH + Math.floor(DAY_WIDTH / 2);
+
+    const todayLine = document.createElement("div");
+    todayLine.className = "today-line";
+    todayLine.style.left = todayPx + "px";
+    todayLine.id = "todayMarkerLine";
+
+    const flag = document.createElement("div");
+    flag.className = "today-flag";
+    flag.textContent = "TODAY";
+    todayLine.appendChild(flag);
+
+    rightColumn.appendChild(todayLine);
+  }
+}
+
+function renderRows() {
+  // Clear existing rows while keeping headers
+  leftColumn.querySelectorAll(".game-header-left, .event-row-left").forEach(el => el.remove());
+  rightColumn.querySelectorAll(".game-header-right, .event-row-right").forEach(el => el.remove());
+
+  GAMES.forEach(game => {
+    if (activeGameFilter !== "ALL" && activeGameFilter !== game.id) return;
+
+    const gameEvents = EVENTS.filter(ev => {
+      if (ev.game !== game.id) return false;
+      if (activeCatFilter !== "ALL" && ev.cat !== activeCatFilter) return false;
+      const st = getEventStatus(ev, currentTodayMs);
+      if (activeStatusFilter === "ACTIVE" && st.code !== "ACTIVE") return false;
+      if (activeStatusFilter === "ACTIVE_UPCOMING" && st.code === "ENDED") return false;
+      return true;
+    });
+
+    if (gameEvents.length === 0) return;
+
+    const isCollapsed = collapsedGames.has(game.id);
+
+    // Game Group Header (Left)
+    const ghLeft = document.createElement("div");
+    ghLeft.className = "game-header-left";
+    ghLeft.innerHTML = `
+      <div class="game-title-wrap">
+        <span class="game-pill" style="background: ${game.color}"></span>
+        <span>${isCollapsed ? "▸" : "▾"} ${game.name}</span>
+      </div>
+      <span class="game-count">${gameEvents.length} item${gameEvents.length === 1 ? "" : "s"}</span>
+    `;
+    ghLeft.addEventListener("click", () => {
+      if (collapsedGames.has(game.id)) collapsedGames.delete(game.id);
+      else collapsedGames.add(game.id);
+      renderRows();
+    });
+    leftColumn.appendChild(ghLeft);
+
+    // Game Group Header (Right)
+    const ghRight = document.createElement("div");
+    ghRight.className = "game-header-right";
+    rightColumn.appendChild(ghRight);
+
+    if (isCollapsed) return;
+
+    gameEvents.forEach((ev, idx) => {
+      const status = getEventStatus(ev, currentTodayMs);
+      const evStartMs = parseUTC(ev.start);
+      const evEndMs = parseUTC(ev.end);
+
+      // Left Row
+      const rowLeft = document.createElement("div");
+      rowLeft.className = "event-row-left" + (status.isEnded ? " is-ended" : "");
+      rowLeft.innerHTML = `
+        <div class="event-name-wrap" title="${ev.name}">
+          <span class="cat-dot" style="background: ${CAT_COLORS[ev.cat]}"></span>
+          <span class="event-name">${ev.name}</span>
+        </div>
+        <span class="status-badge ${status.badgeClass}">${status.label}</span>
+      `;
+
+      // Right Row
+      const rowRight = document.createElement("div");
+      rowRight.className = "event-row-right";
+
+      // Clamped bar coordinates
+      const clippedLeft = evStartMs < startMs;
+      const clippedRight = evEndMs > endMs;
+      const clampedStart = Math.max(evStartMs, startMs);
+      const clampedEnd = Math.min(evEndMs, endMs);
+
+      const startIdx = Math.round((clampedStart - startMs) / MS_PER_DAY);
+      const spanDays = Math.max(1, Math.round((clampedEnd - clampedStart) / MS_PER_DAY) + 1);
+
+      const bar = document.createElement("div");
+      bar.className = "gantt-bar" +
+        (status.isEnded ? " is-ended" : "") +
+        (clippedLeft ? " clipped-left" : "") +
+        (clippedRight ? " clipped-right" : "");
+      bar.style.left = (startIdx * DAY_WIDTH + 1) + "px";
+      bar.style.width = (spanDays * DAY_WIDTH - 2) + "px";
+      bar.style.backgroundColor = CAT_COLORS[ev.cat];
+      bar.textContent = `${formatShortUTC(evStartMs)} – ${formatShortUTC(evEndMs)}`;
+
+      // Sync row hover states
+      const onEnter = () => {
+        rowLeft.classList.add("hovered");
+        rowRight.classList.add("hovered");
+      };
+      const onLeave = () => {
+        rowLeft.classList.remove("hovered");
+        rowRight.classList.remove("hovered");
+      };
+
+      rowLeft.addEventListener("mouseenter", onEnter);
+      rowLeft.addEventListener("mouseleave", onLeave);
+      rowRight.addEventListener("mouseenter", onEnter);
+      rowRight.addEventListener("mouseleave", onLeave);
+
+      // Tooltip handlers
+      const showTooltip = (e) => {
+        const totalDuration = Math.round((evEndMs - evStartMs) / MS_PER_DAY) + 1;
+        document.getElementById("ttGame").textContent = `${game.name} • ${ev.cat}`;
+        document.getElementById("ttGame").style.color = game.color;
+        document.getElementById("ttTitle").textContent = ev.name;
+        document.getElementById("ttMeta").innerHTML = `
+          <div><strong>Window:</strong> ${formatUTC(evStartMs)} &ndash; ${formatUTC(evEndMs)} (${totalDuration} days)</div>
+          <div><strong>Status:</strong> ${status.label}</div>
+        `;
+        document.getElementById("ttNote").textContent = ev.note;
+        tooltip.style.display = "block";
+        moveTooltip(e);
+      };
+
+      const moveTooltip = (e) => {
+        const pad = 14;
+        let x = e.clientX + pad;
+        let y = e.clientY + pad;
+        const rect = tooltip.getBoundingClientRect();
+        if (x + rect.width > window.innerWidth - 10) x = e.clientX - rect.width - pad;
+        if (y + rect.height > window.innerHeight - 10) y = e.clientY - rect.height - pad;
+        tooltip.style.left = x + "px";
+        tooltip.style.top = y + "px";
+      };
+
+      const hideTooltip = () => {
+        tooltip.style.display = "none";
+      };
+
+      bar.addEventListener("mouseenter", showTooltip);
+      bar.addEventListener("mousemove", moveTooltip);
+      bar.addEventListener("mouseleave", hideTooltip);
+      rowLeft.addEventListener("mouseenter", showTooltip);
+      rowLeft.addEventListener("mousemove", moveTooltip);
+      rowLeft.addEventListener("mouseleave", hideTooltip);
+
+      rowRight.appendChild(bar);
+      leftColumn.appendChild(rowLeft);
+      rightColumn.appendChild(rowRight);
+    });
+  });
+}
+
+function updateAll() {
+  datePicker.value = toInputDateStr(currentTodayMs);
+  currentDateDisplay.textContent = formatUTC(currentTodayMs);
+  renderTimelineHeader();
+  renderRows();
+}
+
+function scrollToToday(smooth = true) {
+  if (currentTodayMs < startMs || currentTodayMs > endMs) return;
+  const dayIndex = Math.round((currentTodayMs - startMs) / MS_PER_DAY);
+  const todayPx = dayIndex * DAY_WIDTH;
+  const visibleTimelineWidth = roadmapWrapper.clientWidth - 420;
+  const targetScroll = Math.max(0, todayPx - visibleTimelineWidth * 0.25);
+  roadmapWrapper.scrollTo({
+    left: targetScroll,
+    behavior: smooth ? "smooth" : "auto"
+  });
+}
+
+// Wire up filter buttons
+function setupFilterGroup(containerId, setter) {
+  const container = document.getElementById(containerId);
+  container.querySelectorAll(".btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      container.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      setter(btn.dataset.game || btn.dataset.cat || btn.dataset.status);
+      renderRows();
+    });
+  });
+}
+
+setupFilterGroup("gameFilters", val => { activeGameFilter = val; });
+setupFilterGroup("catFilters", val => { activeCatFilter = val; });
+setupFilterGroup("statusFilters", val => { activeStatusFilter = val; });
+
+datePicker.addEventListener("change", (e) => {
+  if (!e.target.value) return;
+  currentTodayMs = parseUTC(e.target.value);
+  updateAll();
+});
+
+document.getElementById("resetTodayBtn").addEventListener("click", () => {
+  currentTodayMs = getSystemTodayUTC();
+  updateAll();
+  scrollToToday(true);
+});
+
+document.getElementById("jumpTodayBtn").addEventListener("click", () => {
+  scrollToToday(true);
+});
+
+// Initial render
+updateAll();
+setTimeout(() => scrollToToday(false), 50);
+</script>
+</body>
+</html>
