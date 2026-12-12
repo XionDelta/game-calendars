@@ -722,19 +722,97 @@ const CAT_COLORS = {
   Skin: "#ec4899",
 };
 
-let EVENTS;
+const EVENTS = [
+  // Neverness to Everness (NTE)
+  { game: "NTE", cat: "Banner", name: "Version 1.5 Phase 1: Elyms & Shinku Rerun", start: "2026-11-11", end: "2026-12-02", note: "Android Dreams debut banner + Shinku rerun." },
+  { game: "NTE", cat: "Resource", name: "Pixel Surge (2x Material Drops)", start: "2026-11-16", end: "2026-11-23", note: "Double material drop farming event." },
+  { game: "NTE", cat: "Resource", name: "Gold Clash (2x Fons)", start: "2026-11-23", end: "2026-12-07", note: "Double Fons currency event." },
+  { game: "NTE", cat: "Resource", name: "Fons Rush (2x Hethereau Hobbies)", start: "2026-12-07", end: "2026-12-14", note: "Double rewards from Hethereau Hobbies." },
+  { game: "NTE", cat: "Banner", name: "Version 1.5 Phase 2: Exe & Chaos Rerun", start: "2026-12-02", end: "2026-12-23", note: "Version 1.5 second-half character banners." },
+  { game: "NTE", cat: "Login", name: "Circle Gifts (7-Day Login)", start: "2026-11-11", end: "2026-12-23", note: "Version 1.5 login check-in rewards." },
+  { game: "NTE", cat: "Event", name: "Open Roads Ahead / City Logistics", start: "2026-11-11", end: "2026-12-23", note: "Version 1.5 main exploration & logistics event." },
+  { game: "NTE", cat: "Endgame", name: "Hunter's Crucible: Breakthrough", start: "2026-11-11", end: "2026-12-23", note: "Version 1.5 combat challenge mode." },
+  { game: "NTE", cat: "Event", name: "Full Tank Ahead", start: "2026-11-19", end: "2026-12-23", note: "Flagship vehicle mini-game event." },
+  { game: "NTE", cat: "Event", name: "Fishing Frenzy", start: "2026-11-23", end: "2026-12-23", note: "Limited-time fishing activity event." },
+  { game: "NTE", cat: "Event", name: "Tycoon's Deck", start: "2026-12-02", end: "2026-12-23", note: "Card mini-game event." },
+  { game: "NTE", cat: "Event", name: "Magic Lucky Flip", start: "2026-12-10", end: "2026-12-23", note: "Card-flipping reward event." },
+  { game: "NTE", cat: "Banner", name: "Version 1.6 Phase 1: Nitsa & Iroi Rerun", start: "2026-12-23", end: "2027-01-13", note: "Launches with Version 1.6." },
+  { game: "NTE", cat: "Banner", name: "Version 1.6 Phase 2: Ellie", start: "2027-01-13", end: "2027-02-02", note: "Version 1.6 second-half banner." },
 
-async function loadData() {
-  try {
-    const response = await fetch('./data.json');
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    const EVENTS = await response.json()["EVENTS"];
-  } catch (error) {
-    console.error('Failed to load JSON:', error);
-  }
-}
+  // Morimens
+  // 1. 3rd Anniversary Celebrations & Raids
+  { game: "Morimens", cat: "Login", name: "Beyond the Starry Nights (Free SSR WoD ×16)", start: "2026-11-30", end: "2027-01-04", note: "Log in daily to claim up to 16 copies of commemorative Limited SSR Wheel of Destiny 'A Shore Unreached'." },
+  { game: "Morimens", cat: "Endgame", name: "Ex Stellis (Cumulative Silver Prime Extraction)", start: "2026-11-30", end: "2027-01-04", note: "3rd Anniversary cumulative Silver Prime extraction milestone rewards." },
+  { game: "Morimens", cat: "Endgame", name: "End of the Astral Sea: Bygone Front (Stages 1–4)", start: "2026-12-07", end: "2027-01-04", note: "Playable Part 1 Endgame: Stages 1–3 opened Dec 7 (09:00 UTC+8), Stage 4 opened Dec 11, Final battles & Finale 7-13–7-16 open Dec 21." },
+  { game: "Morimens", cat: "Endgame", name: "End of the Astral Sea: Doomsday Front (Stages 5–8)", start: "2026-12-14", end: "2027-01-04", note: "Playable Part 2 Raid: Stages 5–7 open Dec 14 (09:00 UTC+8), Stage 8 opens Dec 18, Final battles & Finale 7-18–7-21 open Dec 21." },
+  { game: "Morimens", cat: "Login", name: "The Sleepless Oath (300 Free Ethereal Cores)", start: "2026-11-30", end: "2027-03-15", note: "105-day 3rd Anniversary campaign: 100 Cores on login, 100 for clearing Faded Legacy (Arc 1), 100 for Astral Reign (Arc 2). Premium Archives optional." },
+  // 2. Featured Story Events, Shops & Outfits
+  { game: "Morimens", cat: "Event", name: "And Then There Were None (Vivian Event / Shop)", start: "2026-10-19", end: "2026-11-23", note: "Gameplay ended Nov 16; Potion Cauldron shop & Achievements open through Nov 23." },
+  { game: "Morimens", cat: "Event", name: "Dark Side of the Canvas (Pickman Event / Shop)", start: "2026-11-02", end: "2026-12-07", note: "Bizarre Sketch gameplay ran Nov 2–30; Pickman's Studio shop & Achievements ran Nov 30–Dec 7." },
+  { game: "Morimens", cat: "Event", name: "To the Other Shore (Tulu: Godking Event)", start: "2026-11-30", end: "2027-01-11", note: "Nameless Arrival stages run Nov 30–Jan 4; Royal Court Treasures shop & Achievements remain open Jan 4–Jan 11." },
+  { game: "Morimens", cat: "Skin", name: "Turntable: Temporary Text (Ramona 4★ Outfit)", start: "2026-12-25", end: "2027-01-18", note: "Limited-Time Skin Lottery for Ramona's 4-star outfit 'Temporary Text' (first draw free, guaranteed within 10 draws)." },
+  // 3. Archives, Battle Passes & Mission Tracks
+  { game: "Morimens", cat: "Missions", name: "Sneaky Witch O' Clock (Limited Archives)", start: "2026-10-12", end: "2026-11-23", note: "Purchase closed Nov 16; reward claim period extended through Nov 23." },
+  { game: "Morimens", cat: "Missions", name: "Cuckoo At Seven (Free Skin Missions)", start: "2026-11-16", end: "2026-11-30", note: "Complete designated mission objectives to claim a free skin." },
+  { game: "Morimens", cat: "Missions", name: "Aquamarine Dream (Special Archives / Battle Pass)", start: "2026-11-16", end: "2026-11-30", note: "Late-November Archives mission track with optional Premium Archives." },
+  { game: "Morimens", cat: "Missions", name: "Constellated Memories (Cumulative Awakening Milestones)", start: "2026-11-16", end: "2026-11-30", note: "Earn up to 3 Gnosis Primers (50/100/150 pulls) and 1 Refined Gnosis Primer (250 pulls)." },
+  { game: "Morimens", cat: "Missions", name: "Lucky Winner (3rd Anniversary Archives)", start: "2026-11-30", end: "2027-01-04", note: "3rd Anniversary Archives mission track with optional Premium Archives." },
+  { game: "Morimens", cat: "Missions", name: "Blossom Court (3rd Anniversary Archives)", start: "2026-11-30", end: "2027-01-04", note: "3rd Anniversary Archives mission track with optional Premium Archives." },
+  { game: "Morimens", cat: "Missions", name: "L'Heure du Thé (3rd Anniversary Archives)", start: "2026-11-30", end: "2027-01-04", note: "3rd Anniversary Archives mission track with optional Premium Archives." },
+  { game: "Morimens", cat: "Missions", name: "Homecoming Stars (V2.7.0 Preorder Limited Archives)", start: "2026-11-21", end: "2027-01-11", note: "8-pack Limited Archives (1st free). Purchase window closes Jan 4; claim period runs until Jan 11." },
+  // 4. Awakening Banners
+  { game: "Morimens", cat: "Banner", name: "Lily / Pickman / Tulu Reruns", start: "2026-11-02", end: "2026-11-30", note: "November rerun Awakening banners ahead of V2.7.0." },
+  { game: "Morimens", cat: "Banner", name: "When the Galaxy Shines: Miryam (Aequor)", start: "2026-12-09", end: "2026-12-10", note: "Daily rotating banner featuring Miryam & WoD 'Power of the Pious'." },
+  { game: "Morimens", cat: "Banner", name: "When the Galaxy Shines: Horla (Ultra)", start: "2026-12-10", end: "2026-12-11", note: "Daily rotating banner featuring Horla & WoD 'The Last Verse'." },
+  { game: "Morimens", cat: "Banner", name: "When the Galaxy Shines: Ryker (Chaos)", start: "2026-12-11", end: "2026-12-12", note: "Daily rotating banner featuring Ryker & WoD 'Hour of Fortune'." },
+  { game: "Morimens", cat: "Banner", name: "The Long Vigil & Celestial Diadem (Tulu: Godking)", start: "2026-11-30", end: "2027-01-04", note: "V2.7.0 Featured Aequor Awakener 'Tulu: Godking' + SSR WoD 'A Sleepless Wish'." },
+  { game: "Morimens", cat: "Banner", name: "Faded Legacy Triple Awakening (Chaos / Aequor / Caro / Ultra)", start: "2026-11-30", end: "2027-01-04", note: "4 realm-specific Fated Soirée 5x banners (Hameln/Tawil/24, Tulu/Murphy/Miryam, Salvador/Thais/Helot:Catena, Horla/Daffodil/Wanda)." },
+  { game: "Morimens", cat: "Banner", name: "Astral Reign Triple Awakening (Chaos / Aequor / Caro / Ultra)", start: "2026-11-30", end: "2027-01-04", note: "4 realm-specific Fated Soirée 5x banners (Vivian/Lotan/Ogier, Pontos/Murphy:Fauxborn/Vortice, Doresain/Saya/Caraboo, Arachne/Castor/Pollux)." },
+
+  // Zenless Zone Zero (ZZZ)
+  { game: "ZZZ", cat: "Event", name: "Spooky Funhouse Tales", start: "2026-10-22", end: "2026-11-30", note: "Version 3.3 seasonal event." },
+  { game: "ZZZ", cat: "Event", name: "Trails of the Hobbling Crow", start: "2026-11-11", end: "2026-11-30", note: "Version 3.3 late-patch event." },
+  { game: "ZZZ", cat: "Banner", name: "Version 3.3 Phase 2: Severian & Norma", start: "2026-11-11", end: "2026-12-01", note: "Version 3.3 second-half agent banners." },
+  { game: "ZZZ", cat: "Login", name: "En-Nah Into Your Lap (v3.3)", start: "2026-11-11", end: "2026-12-01", note: "10 Boopons check-in event." },
+  { game: "ZZZ", cat: "Endgame", name: "Shiyu Defense: Critical Node", start: "2026-11-27", end: "2026-12-11", note: "Bi-weekly endgame rotation." },
+  { game: "ZZZ", cat: "Event", name: "Speak Your Mind Tea Party!", start: "2026-12-09", end: "2027-01-04", note: "Version 3.4 social/story event." },
+  { game: "ZZZ", cat: "Banner", name: "Version 3.4 Phase 1: Sunbringer & Robin (HSR Collab)", start: "2026-12-02", end: "2027-01-12", note: "Honkai: Star Rail crossover featuring Sunbringer & Robin." },
+  { game: "ZZZ", cat: "Login", name: "Special Visitor (Free S-Rank Robin)", start: "2026-12-02", end: "2027-01-12", note: "Claim free collab S-Rank Agent Robin during v3.4." },
+  { game: "ZZZ", cat: "Event", name: "Lost in a Theatrical Dream", start: "2026-12-02", end: "2027-01-12", note: "Version 3.4 flagship event." },
+  { game: "ZZZ", cat: "Login", name: "All-New Program & The Final Callback", start: "2026-12-02", end: "2027-01-12", note: "v3.4 login bonuses & character audition trials." },
+  { game: "ZZZ", cat: "Event", name: "Opening Act: Enter the Knight", start: "2026-12-02", end: "2027-01-12", note: "2-person relay battle combat event." },
+  { game: "ZZZ", cat: "Event", name: "Potential Hypothesis: Thundering Feather", start: "2026-12-02", end: "2027-01-12", note: "Version 3.4 combat/agent event." },
+  { game: "ZZZ", cat: "Login", name: "Pom-Pom Plush 7-Day Login Event", start: "2026-12-23", end: "2027-01-12", note: "240 Polychrome + collab accessory." },
+  { game: "ZZZ", cat: "Banner", name: "Version 3.4 Phase 2: Alice Thymefield Rerun", start: "2027-01-01", end: "2027-01-12", note: "Rerun banner ending with v3.4." },
+  { game: "ZZZ", cat: "Event", name: "Filmgoer Thank-You Gift", start: "2027-01-01", end: "2027-01-12", note: "Cumulative top-up milestone rewards." },
+  { game: "ZZZ", cat: "Resource", name: "Data Bounty: Combat Simulation (2x Drops)", start: "2027-01-07", end: "2027-01-12", note: "Double combat simulation material drops." },
+  { game: "ZZZ", cat: "Endgame", name: "Annihilation Simulacrum (Season 2)", start: "2026-10-21", end: "2027-01-13", note: "Seasonal endgame challenge." },
+  { game: "ZZZ", cat: "Event", name: "Enigma of the Labyrinth: Auction Tycoon", start: "2026-12-02", end: "2027-01-13", note: "4-player bidding mini-game mode." },
+  { game: "ZZZ", cat: "Event", name: "Return to Ridu: Dreams Reborn", start: "2026-12-02", end: "2027-01-13", note: "Returnee invite & web reward event." },
+  { game: "ZZZ", cat: "Banner", name: "Version 3.4 Phase 2: Kafka (HSR Collab)", start: "2027-01-01", end: "2027-01-21", note: "Extended HSR collab banner running until Jan 21." },
+  { game: "ZZZ", cat: "Endgame", name: "Threshold Simulation: Myriad Endgame", start: "2026-02-06", end: "2027-01-31", note: "Long-term endgame rotation." },
+
+  // Reverse: 1999 (R1999)
+  { game: "R1999", cat: "Banner", name: "Hedone (6-Star Mineral Banner)", start: "2026-11-05", end: "2026-11-26", note: "Version 3.9 Phase 1 rate-up banner." },
+  { game: "R1999", cat: "Event", name: "Of Mortals and Immortality", start: "2026-11-05", end: "2026-11-26", note: "Hedone character story event." },
+  { game: "R1999", cat: "Event", name: "Rekindled! Games of the Summer-Gold Sea", start: "2026-11-05", end: "2026-12-14", note: "Version 3.9 main story event." },
+  { game: "R1999", cat: "Event", name: "A Flowing Feast (Time-Limited Re-Release)", start: "2026-12-04", end: "2026-12-14", note: "Event stages end Dec 14; shop stays open through Dec 17." },
+  { game: "R1999", cat: "Event", name: "Musae's Arcade", start: "2026-11-07", end: "2026-12-17", note: "Version 3.9 arcade mini-game event." },
+  { game: "R1999", cat: "Banner", name: "Boon of the Water Selector & Reruns", start: "2026-11-05", end: "2026-12-17", note: "3-Character Selector + Enigma, Brume, Ms. Stranger reruns." },
+  { game: "R1999", cat: "Banner", name: "Narcissus (6-Star Beast Banner)", start: "2026-11-26", end: "2026-12-17", note: "Version 3.9 Phase 2 rate-up banner." },
+  { game: "R1999", cat: "Event", name: "Of All Ripples, the Quietest", start: "2026-11-26", end: "2026-12-17", note: "Narcissus character story event." },
+  { game: "R1999", cat: "Login", name: "A Glimpse of the Legend (v4.0 Teaser)", start: "2026-12-10", end: "2026-12-17", note: "Version 4.0 countdown teaser event (400 Clear Drops)." },
+  { game: "R1999", cat: "Event", name: "Pa gur yv y porthaur? (v4.0 Main Event)", start: "2026-12-17", end: "2027-01-25", note: "Version 4.0 flagship story event." },
+  { game: "R1999", cat: "Banner", name: "Huntsworn Lilya (6-Star Star Limited)", start: "2026-12-17", end: "2027-01-28", note: "Version 4.0 Limited 6-star banner." },
+  { game: "R1999", cat: "Event", name: "To the Sky Once Young", start: "2026-12-17", end: "2027-01-28", note: "Huntsworn Lilya character story." },
+  { game: "R1999", cat: "Event", name: "Critters Fry-Day", start: "2026-12-17", end: "2027-01-28", note: "Version 4.0 activity mini-game." },
+  { game: "R1999", cat: "Login", name: "Mystery Box Carnival: Night of Endless Melodies", start: "2026-12-17", end: "2027-01-28", note: "Free 5-star character + 10 pulls login event." },
+  { game: "R1999", cat: "Banner", name: "Beryl Rerun Banner (6-Star)", start: "2026-12-18", end: "2027-01-28", note: "Version 4.0 rerun banner." },
+  { game: "R1999", cat: "Login", name: "Everlasting Euphony (Free Regulus Garment)", start: "2026-12-24", end: "2027-01-28", note: "Login event awarding free Regulus skin." },
+  { game: "R1999", cat: "Banner", name: "Drake (6-Star Beast Banner)", start: "2027-01-07", end: "2027-01-28", note: "Version 4.0 Phase 2 new 6-star banner." },
+  { game: "R1999", cat: "Event", name: "The Unsworn", start: "2027-01-07", end: "2027-01-28", note: "Drake character story event." },
+  { game: "R1999", cat: "Event", name: "Critter Crash", start: "2027-01-07", end: "2027-01-28", note: "Version 4.0 Phase 2 arcade mode." },
+];
 
 // Parse YYYY-MM-DD in UTC midnight to prevent DST/timezone drift
 function parseUTC(dateStr) {
@@ -1124,7 +1202,6 @@ document.getElementById("jumpTodayBtn").addEventListener("click", () => {
 });
 
 // Initial render
-loadData();
 updateAll();
 setTimeout(() => scrollToToday(false), 50);
 </script>
