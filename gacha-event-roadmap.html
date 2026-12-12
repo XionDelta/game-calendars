@@ -45,6 +45,11 @@
     color: var(--text);
     line-height: 1.4;
     overflow-x: hidden;
+    margin: 0;
+    height: 100vh;
+    height: 100dvh; /* Accounts for mobile browser toolbars */
+    display: flex;
+    flex-direction: column;
   }
 
   /* Top Control Bar */
@@ -231,6 +236,7 @@
     overflow-x: auto;
     position: relative;
     padding-bottom: 40px;
+    flex: 1;
   }
 
   .roadmap-grid {
@@ -263,15 +269,20 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--text-muted);
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
   }
 
   .timeline-header-right {
     height: 54px;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
-    position: relative;
     display: flex;
     flex-direction: column;
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
   }
 
   .months-row {
