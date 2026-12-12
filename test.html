@@ -730,7 +730,8 @@ async function loadData() {
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
-    const EVENTS = await response.json()["EVENTS"];
+    const data = await response.json();
+    EVENTS = data.EVENTS;
     updateAll();
   } catch (error) {
     console.error('Failed to load JSON:', error);
