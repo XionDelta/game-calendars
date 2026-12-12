@@ -736,8 +736,6 @@ async function loadData() {
   }
 }
 
-loadData();
-
 // Parse YYYY-MM-DD in UTC midnight to prevent DST/timezone drift
 function parseUTC(dateStr) {
   const [y, m, d] = dateStr.split("-").map(Number);
@@ -1126,6 +1124,7 @@ document.getElementById("jumpTodayBtn").addEventListener("click", () => {
 });
 
 // Initial render
+loadData();
 updateAll();
 setTimeout(() => scrollToToday(false), 50);
 </script>
