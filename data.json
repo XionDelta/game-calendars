@@ -88,6 +88,12 @@
     { "start": "2027-01-07", "end": "2027-01-28", "game": "R1999", "cat": "Event",  "name": "The Unsworn", "note": "Drake character story event."},
     { "start": "2027-01-07", "end": "2027-01-28", "game": "R1999", "cat": "Event",  "name": "Critter Crash", "note": "Version 4.0 Phase 2 arcade mode." },
 
+    { "start": "2026-12-14", "end": "2026-12-29", "game": "SP", "cat": "Event", "name": "Mystery Unveiled (Claim Window)", "note": "Item claim window closes 2026-12-29 10:00 (UTC+8); send picked rewards from the event page to your created character using the same Elementa Account."},
+    { "start": "2026-12-14", "end": "2027-01-04", "game": "SP", "cat": "Banner", "name": "Version 1.0 Phase 1: Cinderella (The Ant's Revenge)", "note": "Limited-Time Repertoire debut banner for 5-star Ignis Outlaw Cinderella (Ashley) with 4-star rate-ups Bentham, Argos, and Firtho; ends 2027-01-04 11:59 AM (server time)."},
+    { "start": "2026-12-14", "end": "2027-01-25", "game": "SP", "cat": "Event", "name": "Opening Sign-In", "note": "Seven-day launch login event awarding Judgement Shot x10."},
+    { "start": "2026-12-14", "end": "2027-01-25", "game": "SP", "cat": "Event", "name": "Starlight Gleaning", "note": "Limited-time draw event offering a limited-edition steed and outfit, with the first draw free."},
+    { "start": "2026-12-14", "end": "2027-02-15", "game": "SP", "cat": "Story", "name": "Burned to Cinders & The Resurrection Mystery", "note": "Launch Story Quests listed as available through 2027-02-15."},
+    { "start": "2026-12-14", "end": "2027-01-24", "game": "SP", "cat": "Endgame", "name": "Brainstorm: Phase 1", "note": "Launch Thought Experiment challenge mode; Phase 2 rotates in on 2027-01-11."},
     { "start": "2027-01-25", "end": "2027-02-18", "game": "SP", "cat": "Banner",  "name": "Version 1.1: Bunsen (Twilight Morningstar)", "note": "Limited-Time Repertoire debut banner for 5-star Gravitas Guardian Bunsen (100 Revelation guarantee using Judgement Shots); only new character in the 25-day patch." },
     { "start": "2027-01-25", "end": "2027-02-18", "game": "SP", "cat": "Event",   "name": "A Night in Full Bloom", "note": "Limited-time Lunar New Year celebration event." },
     { "start": "2027-01-25", "end": "2027-02-18", "game": "SP", "cat": "Banner",  "name": "Version 1.1: The Final Journey Mystery (Neither Longing nor Belonging)", "note": "Limited-Time Monologue banner for Bunsen's signature 5-star Guardian Motive The Final Journey Mystery (80 Revelation guarantee using Deduction Shots)." },
