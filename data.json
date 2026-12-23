@@ -12,8 +12,6 @@
     { "start": "2026-11-23", "end": "2026-12-23", "game": "NTE", "cat": "Event",    "name": "Fishing Frenzy", "note": "Limited-time fishing activity event."},
     { "start": "2026-12-02", "end": "2026-12-23", "game": "NTE", "cat": "Event",    "name": "Tycoon's Deck", "note": "Card mini-game event."},
     { "start": "2026-12-10", "end": "2026-12-23", "game": "NTE", "cat": "Event",    "name": "Magic Lucky Flip", "note": "Card-flipping reward event."},
-    { "start": "2026-12-23", "end": "2027-01-13", "game": "NTE", "cat": "Banner",   "name": "Version 1.6 Phase 1: Nitsa & Iroi Rerun", "note": "Launches with Version 1.6."},
-    { "start": "2027-01-13", "end": "2027-02-02", "game": "NTE", "cat": "Banner",   "name": "Version 1.6 Phase 2: Ellie", "note": "Version 1.6 second-half banner."},
 
     { "start": "2026-12-23", "end": "2027-01-13", "game": "NTE", "cat": "Banner",   "name": "Version 1.6 Phase 1: Nitsa & Iroi Rerun", "note": "Theory of Fluidity debut board for Nitsa (Psyche) alongside The Lifeline rerun board for Iroi (Anima), with A-class Mint, Edgar, and Adler." },
     { "start": "2026-12-23", "end": "2027-01-13", "game": "NTE", "cat": "Banner",   "name": "Version 1.6 Phase 1: e8=Q# & The Wrong Gate Rerun", "note": "Endgame Special program for Nitsa's signature S-Class Arc e8=Q# and Dreamgate Special rerun for Iroi's signature S-Class Arc The Wrong Gate." },
