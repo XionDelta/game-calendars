@@ -22,6 +22,7 @@
     --zzz-color: #facc15;
     --r1999-color: #fb923c;
     --morimens-color: #c084fc;
+    --sp-color: #135c91;
 
     --cat-banner: #f43f5e;
     --cat-event: #3b82f6;
@@ -644,6 +645,7 @@
       <button class="btn" data-game="Morimens"><span class="dot" style="background: var(--morimens-color)"></span>Morimens</button>
       <button class="btn" data-game="ZZZ"><span class="dot" style="background: var(--zzz-color)"></span>ZZZ</button>
       <button class="btn" data-game="R1999"><span class="dot" style="background: var(--r1999-color)"></span>R1999</button>
+      <button class="btn" data-game="SP"><span class="dot" style="background: var(--sp-color)"></span>Silver Palace</button>
     </div>
 
     <!-- Category Filters -->
@@ -655,6 +657,7 @@
       <button class="btn" data-cat="Resource">2x / Drops</button>
       <button class="btn" data-cat="Endgame">Endgame</button>
       <button class="btn" data-cat="Missions">Missions &amp; Archives</button>
+      <button class="btn" data-cat="Story">Story</button>
     </div>
 
     <!-- Status Filters -->
@@ -721,6 +724,7 @@ const GAMES = [
   { id: "Morimens", name: "Morimens", color: "#c084fc" },
   { id: "ZZZ", name: "Zenless Zone Zero (ZZZ)", color: "#facc15" },
   { id: "R1999", name: "Reverse: 1999 (R1999)", color: "#fb923c" },
+  { id: "SP", name: "Silver Palace (SP)", color: "#135c91" },
 ];
 
 const CAT_COLORS = {
@@ -732,6 +736,7 @@ const CAT_COLORS = {
   Raid: "#a855f7",
   Missions: "#f59e0b",
   Skin: "#ec4899",
+  Story: "#135c91",
 };
 
 let EVENTS;
@@ -793,7 +798,7 @@ if (currentTodayMs < startMs || currentTodayMs > endMs) {
 
 let activeGameFilter = "ALL";
 let activeCatFilter = "ALL";
-let activeStatusFilter = "ALL";
+let activeStatusFilter = "ACTIVE_UPCOMING";
 const collapsedGames = new Set();
 
 const datePicker = document.getElementById("datePicker");
